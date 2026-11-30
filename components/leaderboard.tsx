@@ -58,8 +58,10 @@ export function Leaderboard() {
     return Object.entries(rawData).map(([teamName, baseData]) => {
       const base = baseData as any;
       const history = base.updates || [];
+      const fallbackBase = history.length > 0 ? history[0] : base;
+      const baseline = base.followers_count !== undefined ? base : fallbackBase;
       
-      let current = history.length > 0 ? history[history.length - 1] : base;
+      let current = history.length > 0 ? history[history.length - 1] : baseline;
       let previous = current; 
       
       let growth = { followers: 0, engagement: 0, likes: 0, posts: 0 };
@@ -76,20 +78,20 @@ export function Leaderboard() {
 
           // Szukamy najbliższego update'u PRZED LUB RÓWNYM wybranej dacie końcowej
           const validCurrents = history.filter((u: any) => new Date(u.updated_at) <= toTime);
-          current = validCurrents.length > 0 ? validCurrents[validCurrents.length - 1] : base;
+          current = validCurrents.length > 0 ? validCurrents[validCurrents.length - 1] : baseline;
 
           // Szukamy najbliższego update'u PRZED LUB RÓWNYM wybranej dacie początkowej
           const validPrevious = history.filter((u: any) => new Date(u.updated_at) <= fromTime);
-          previous = validPrevious.length > 0 ? validPrevious[validPrevious.length - 1] : base;
+          previous = validPrevious.length > 0 ? validPrevious[validPrevious.length - 1] : baseline;
           
         } else {
           // Standardowa logika z LocalStorage (Gdy kalendarz jest pusty)
           if (!lastSeenUpdate) {
-            previous = base;
+            previous = baseline;
           } else {
             if (current.updated_at && current.updated_at > lastSeenUpdate) {
               const seenUpdates = history.filter((u: any) => u.updated_at <= lastSeenUpdate);
-              previous = seenUpdates.length > 0 ? seenUpdates[seenUpdates.length - 1] : base;
+              previous = seenUpdates.length > 0 ? seenUpdates[seenUpdates.length - 1] : baseline;
             } else {
               previous = current; 
             }
@@ -97,10 +99,10 @@ export function Leaderboard() {
         }
 
         growth = {
-          followers: current.followers_count - previous.followers_count,
+          followers: (current.followers_count ?? 0) - (previous.followers_count ?? 0),
           engagement: parseFloat(current.engagement_rate || "0") - parseFloat(previous.engagement_rate || "0"),
-          likes: current.total_likes_analyzed - previous.total_likes_analyzed,
-          posts: current.total_media_count - previous.total_media_count,
+          likes: (current.total_likes_analyzed ?? 0) - (previous.total_likes_analyzed ?? 0),
+          posts: (current.total_media_count ?? 0) - (previous.total_media_count ?? 0),
         };
       }
 

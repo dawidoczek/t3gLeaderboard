@@ -18,6 +18,7 @@ node_modules/
 *.pem
 *.key
 browser_data/
+scraper/avatars/
 venv/
 __pycache__/
 .pytest_cache/
