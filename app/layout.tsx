@@ -3,29 +3,19 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const geist = Geist({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-geist',
+})
+
+const geistMono = Geist_Mono({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-geist-mono',
+})
 
 export const metadata: Metadata = {
-  title: 'T3G Instagramy',
-  description: 'Sprawdź jak radzą sobie zespoły T3G na Instagramie! Najnowsze dane, rankingi i statystyki w jednym miejscu.',
-  icons: {
-    icon: [
-      {
-        url: '/t3g.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/t3g.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/t3g.png',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/t3g.png',
-  },
+  title: 'Cyberiada Leaderboard',
+  description: 'Ranking kont zespołów Cyberiady na Instagramie.',
 }
 
 export default function RootLayout({
@@ -34,8 +24,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className="font-sans antialiased">
+    <html lang="pl" className={`dark ${geist.variable} ${geistMono.variable}`}>
+      <body className="font-sans antialiased bg-background text-foreground">
         {children}
         <Analytics />
       </body>
