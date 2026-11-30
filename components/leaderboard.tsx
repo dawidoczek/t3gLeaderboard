@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useMemo, useEffect } from "react"
+import { useState, useMemo, useEffect, useRef } from "react"
 import rawData from "../dane.json"
 import {
   sortOptions,
@@ -54,6 +54,7 @@ export function Leaderboard() {
   })
   const [isClient, setIsClient] = useState(false)
   const [lastSeenUpdate, setLastSeenUpdate] = useState<string | null>(null)
+  const hasInitializedVisit = useRef(false)
 
   const dataset = useMemo(() => {
     if (!rawData || typeof rawData !== "object") {
@@ -80,6 +81,8 @@ export function Leaderboard() {
 
   useEffect(() => {
     setIsClient(true)
+    if (hasInitializedVisit.current) return
+    hasInitializedVisit.current = true
 
     const storedLastSeen = localStorage.getItem(LAST_SEEN_STORAGE_KEY)
     setLastSeenUpdate(storedLastSeen)
@@ -114,13 +117,14 @@ export function Leaderboard() {
     return dates
   }, [dataset])
 
-  const instagramData = useMemo<RankedInstagramAccount[]>(() => {
+  const instagramData = useMemo(() => {
     return Object.entries(dataset).map(([teamName, baseData]) => {
       const base = (baseData ?? {}) as Partial<InstagramAccount>
       const history: InstagramSnapshot[] = Array.isArray(base.updates) ? base.updates : []
 
       let current: Partial<InstagramSnapshot> = history.length > 0 ? history[history.length - 1] : base
       let previous: Partial<InstagramSnapshot> = current
+      let existedAtPrevious = true
 
       let growth = {
         followers: 0,
@@ -142,14 +146,26 @@ export function Leaderboard() {
           current = validCurrents.length > 0 ? validCurrents[validCurrents.length - 1] : base
 
           const validPrevious = history.filter((u) => u?.updated_at && new Date(u.updated_at) <= fromTime)
-          previous = validPrevious.length > 0 ? validPrevious[validPrevious.length - 1] : base
+          if (validPrevious.length > 0) {
+            previous = validPrevious[validPrevious.length - 1]
+          } else if (!base.updated_at || new Date(base.updated_at) <= fromTime) {
+            previous = base
+          } else {
+            previous = base
+            existedAtPrevious = false
+          }
         } else if (!lastSeenUpdate) {
           previous = base
-        } else if (current.updated_at && current.updated_at > lastSeenUpdate) {
-          const seenUpdates = history.filter((u) => u?.updated_at && u.updated_at <= lastSeenUpdate)
-          previous = seenUpdates.length > 0 ? seenUpdates[seenUpdates.length - 1] : base
         } else {
-          previous = current
+          const seenUpdates = history.filter((u) => u?.updated_at && u.updated_at <= lastSeenUpdate)
+          if (seenUpdates.length > 0) {
+            previous = seenUpdates[seenUpdates.length - 1]
+          } else if (!base.updated_at || base.updated_at <= lastSeenUpdate) {
+            previous = base
+          } else {
+            previous = base
+            existedAtPrevious = false
+          }
         }
 
         growth = {
@@ -159,6 +175,14 @@ export function Leaderboard() {
           averageLikes: toSafeNumber(current.average_likes) - toSafeNumber(previous.average_likes),
           posts: toSafeNumber(current.total_media_count) - toSafeNumber(previous.total_media_count),
         }
+      }
+
+      const previousValues: Record<SortField, number> = {
+        followers_count: toSafeNumber(previous.followers_count),
+        engagement_rate: toSafeNumber(previous.engagement_rate),
+        total_likes_analyzed: toSafeNumber(previous.total_likes_analyzed),
+        average_likes: toSafeNumber(previous.average_likes),
+        total_media_count: toSafeNumber(previous.total_media_count),
       }
 
       return {
@@ -184,19 +208,50 @@ export function Leaderboard() {
         updated_at: current.updated_at ?? base.updated_at ?? "",
         team_name: teamName,
         growth,
+        previousValues,
+        existedAtPrevious,
       }
     })
   }, [dataset, isClient, lastSeenUpdate, dateRange])
 
-  const sortedAccounts = useMemo(() => {
+  const sortedAccounts = useMemo<RankedInstagramAccount[]>(() => {
     const activeAccounts = instagramData.filter((account) => Boolean(account.username))
 
-    return [...activeAccounts].sort((a, b) => {
-      const aValue = toSafeNumber(a[sortBy])
-      const bValue = toSafeNumber(b[sortBy])
-      return bValue - aValue
+    const previousRanked = activeAccounts
+      .filter((account) => account.existedAtPrevious)
+      .sort((a, b) => {
+        const diff = b.previousValues[sortBy] - a.previousValues[sortBy]
+        return diff !== 0 ? diff : a.team_name.localeCompare(b.team_name, "pl")
+      })
+
+    const previousRankMap = new Map<string, number>()
+    previousRanked.forEach((account, index) => {
+      previousRankMap.set(account.team_name, index + 1)
     })
-  }, [sortBy, instagramData])
+
+    const currentRanked = [...activeAccounts].sort((a, b) => {
+      const diff = toSafeNumber(b[sortBy]) - toSafeNumber(a[sortBy])
+      return diff !== 0 ? diff : a.team_name.localeCompare(b.team_name, "pl")
+    })
+
+    return currentRanked.map((account, index) => {
+      const currentRank = index + 1
+      const { previousValues: _prev, existedAtPrevious, ...rest } = account
+
+      if (!isClient) {
+        return { ...rest, rankChange: 0, isNew: false }
+      }
+
+      if (!existedAtPrevious) {
+        return { ...rest, rankChange: null, isNew: true }
+      }
+
+      const previousRank = previousRankMap.get(account.team_name)
+      const rankChange = previousRank !== undefined ? previousRank - currentRank : 0
+
+      return { ...rest, rankChange, isNew: false }
+    })
+  }, [sortBy, instagramData, isClient])
 
   const podiumAccounts = sortedAccounts.slice(0, 3)
   const restAccounts = sortedAccounts.slice(3)

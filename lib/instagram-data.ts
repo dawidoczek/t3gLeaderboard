@@ -36,6 +36,8 @@ export interface AccountGrowth {
 
 export interface RankedInstagramAccount extends InstagramAccount {
   growth: AccountGrowth
+  rankChange: number | null
+  isNew?: boolean
 }
 
 export type SortField =

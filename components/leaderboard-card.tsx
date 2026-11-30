@@ -2,6 +2,8 @@
 
 import { useState } from "react"
 import {
+  ArrowDown,
+  ArrowUp,
   BarChart2,
   ExternalLink,
   Heart,
@@ -123,6 +125,57 @@ function Delta({
   )
 }
 
+function formatPlaceDeltaLabel(delta: number): string {
+  const abs = Math.abs(delta)
+  const mod10 = abs % 10
+  const mod100 = abs % 100
+  const word =
+    abs === 1
+      ? "miejsce"
+      : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)
+        ? "miejsca"
+        : "miejsc"
+  return delta > 0 ? `Awans o ${abs} ${word}` : `Spadek o ${abs} ${word}`
+}
+
+function RankChange({
+  rankChange,
+  isNew = false,
+}: {
+  rankChange: number | null
+  isNew?: boolean
+}) {
+  if (isNew) {
+    return (
+      <span
+        title="Nowy zespół od ostatniej wizyty"
+        className="inline-flex items-center px-1.5 py-0.5 rounded bg-primary/15 text-primary text-[11px] font-medium leading-none"
+      >
+        Nowy
+      </span>
+    )
+  }
+
+  if (!rankChange) return null
+
+  const climbed = rankChange > 0
+  const Icon = climbed ? ArrowUp : ArrowDown
+  const label = formatPlaceDeltaLabel(rankChange)
+
+  return (
+    <span
+      title={label}
+      aria-label={label}
+      className={`inline-flex items-center gap-0.5 text-xs font-semibold tabular-nums leading-none ${
+        climbed ? "text-primary" : "text-delta-negative"
+      }`}
+    >
+      <Icon className="w-3 h-3 shrink-0" />
+      <span>{Math.abs(rankChange)}</span>
+    </span>
+  )
+}
+
 function TeamAvatar({
   src,
   name,
@@ -207,15 +260,16 @@ export function PodiumCard({
         <div>
           {/* Top row: Rank & Instagram link */}
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 min-w-0">
               <span
-                className={`w-7 h-7 rounded-md inline-flex items-center justify-center font-mono text-sm font-bold tabular-nums ${style.badge}`}
+                className={`w-7 h-7 rounded-md inline-flex items-center justify-center font-mono text-sm font-bold tabular-nums shrink-0 ${style.badge}`}
               >
                 {rank}
               </span>
-              <span className={`text-xs font-medium ${style.accentText}`}>
+              <span className={`text-xs font-medium truncate ${style.accentText}`}>
                 {style.placeLabel}
               </span>
+              <RankChange rankChange={account.rankChange} isNew={account.isNew} />
             </div>
 
             {instagramUrl && (
@@ -312,8 +366,11 @@ export function LeaderboardCard({ account, rank, sortBy }: CardProps) {
   return (
     <article className="bg-card border border-border rounded-lg p-4 sm:p-5 hover:border-primary/45 transition-colors duration-150">
       <div className="flex items-center gap-3.5 sm:gap-4">
-        <div className="w-8 h-8 rounded-md bg-secondary border border-border flex items-center justify-center font-mono text-sm font-semibold text-muted-foreground tabular-nums shrink-0">
-          {rank}
+        <div className="w-10 flex flex-col items-center justify-center gap-1 shrink-0">
+          <div className="w-8 h-8 rounded-md bg-secondary border border-border flex items-center justify-center font-mono text-sm font-semibold text-muted-foreground tabular-nums">
+            {rank}
+          </div>
+          <RankChange rankChange={account.rankChange} isNew={account.isNew} />
         </div>
 
         <TeamAvatar
