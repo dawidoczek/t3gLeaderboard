@@ -147,7 +147,7 @@ def _wyciagnij_statystyki_z_naglowka(page, username: str) -> tuple[int, int, int
     return posty, followersi, following
 
 
-def _awaryjny_odczyt_postow(page, cutoff_ts: int, max_posts: int = 30) -> list[dict]:
+def _awaryjny_odczyt_postow(page, username: str, cutoff_ts: int, max_posts: int = 30) -> list[dict]:
     """Awaryjnie skanuje posty przez kliknięcie miniatury i odczyt <time datetime> z modala."""
     selektor_postow = 'a[href*="/p/"], a[href*="/reel/"]'
     if page.locator(selektor_postow).count() == 0:
@@ -162,6 +162,9 @@ def _awaryjny_odczyt_postow(page, cutoff_ts: int, max_posts: int = 30) -> list[d
         if not href or href in seen_hrefs:
             continue
         seen_hrefs.add(href)
+
+        if not href.lower().startswith(f"/{username.lower()}/"):
+            continue
 
         post.scroll_into_view_if_needed()
         post.hover()
@@ -259,12 +262,18 @@ def zbadaj_profil(username: str, nazwa_konta: str):
                     taken_at = node.get("taken_at")
                     likes = node.get("like_count")
                     comments = node.get("comment_count")
+                    owner_username = ((node.get("user") or {}).get("username") or "").lower()
+                    coauthors = node.get("coauthor_producers") or []
+                    is_collab = bool(coauthors) or (
+                        bool(owner_username) and owner_username != username.lower()
+                    )
                     post_obj = {
                         "code": code,
                         "taken_at": int(taken_at) if taken_at is not None else None,
                         "likes": max(0, int(likes)) if likes is not None else 0,
                         "comments": max(0, int(comments)) if comments is not None else 0,
                         "pinned": bool(node.get("timeline_pinned_user_ids")),
+                        "is_collab": is_collab,
                     }
                     posts_by_code[code] = post_obj
                     batch_posts.append(post_obj)
@@ -342,14 +351,16 @@ def zbadaj_profil(username: str, nazwa_konta: str):
 
                     recent_posts = [
                         post for post in posts_by_code.values()
-                        if post["taken_at"] is not None and post["taken_at"] >= cutoff_ts
+                        if post["taken_at"] is not None
+                        and post["taken_at"] >= cutoff_ts
+                        and not post.get("is_collab")
                     ]
                 else:
                     print(
                         f"[{time.ctime()}]⚠️ Brak odpowiedzi GraphQL dla postów @{username}, "
                         "używam awaryjnego odczytu DOM..."
                     )
-                    recent_posts = _awaryjny_odczyt_postow(page, cutoff_ts)
+                    recent_posts = _awaryjny_odczyt_postow(page, username, cutoff_ts)
             else:
                 recent_posts = []
 
@@ -358,7 +369,7 @@ def zbadaj_profil(username: str, nazwa_konta: str):
             laczne_komentarze = sum(p["comments"] for p in recent_posts)
 
             print(
-                f"[{time.ctime()}]🗓️ Posty od {POSTS_SINCE.strftime('%Y-%m-%d')} dla @{username}: "
+                f"[{time.ctime()}]🗓️ Własne posty (bez collabów) od {POSTS_SINCE.strftime('%Y-%m-%d')} dla @{username}: "
                 f"{zbadane_posty} (lajki={laczne_lajki}, komentarze={laczne_komentarze})"
             )
 
@@ -370,7 +381,14 @@ def zbadaj_profil(username: str, nazwa_konta: str):
 
             avg_likes = (laczne_lajki / zbadane_posty) if zbadane_posty > 0 else 0.0
             avg_comments = (laczne_komentarze / zbadane_posty) if zbadane_posty > 0 else 0.0
+            # Łączne zaangażowanie w okresie od 20.11.2026 z wyższą wagą komentarzy (3x)
+            weighted_interactions = laczne_lajki + (3 * laczne_komentarze)
             engagement_rate = (
+                (weighted_interactions / followersi) * 100
+                if followersi > 0 and zbadane_posty > 0
+                else 0.0
+            )
+            avg_post_engagement_rate = (
                 ((avg_likes + avg_comments) / followersi) * 100
                 if followersi > 0 and zbadane_posty > 0
                 else 0.0
@@ -402,6 +420,7 @@ def zbadaj_profil(username: str, nazwa_konta: str):
                 "average_likes": f"{avg_likes:.1f}",
                 "average_comments": f"{avg_comments:.1f}",
                 "engagement_rate": f"{engagement_rate:.3f}",
+                "avg_post_engagement_rate": f"{avg_post_engagement_rate:.3f}",
                 "weekly_posts": f"{weekly_posts:.2f}",
                 "comments_to_likes_ratio": f"{comments_to_likes:.3f}",
                 "followers_to_follows_ratio": f"{foll_to_foll_ratio:.2f}",
