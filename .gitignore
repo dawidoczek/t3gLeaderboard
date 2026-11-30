@@ -19,6 +19,7 @@ node_modules/
 *.key
 browser_data/
 scraper/avatars/
+.firebase/
 venv/
 __pycache__/
 .pytest_cache/
