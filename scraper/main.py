@@ -104,17 +104,24 @@ def pobierz_avatar(context, username: str, pic_url: str | None) -> str | None:
     return f"/avatars/{avatar_filename}" if os.path.exists(avatar_path) else None
 
 
-def _osiagnieto_granice_daty(batch_history: list[dict], cutoff_ts: int) -> bool:
-    """Sprawdza, czy najnowsza paczka postów przekroczyła datę graniczną (ignorując przypięte posty)."""
+def _czy_scrollowac_dalej(batch_history: list[dict], cutoff_ts: int) -> bool:
+    """Scrolluje dalej tylko wtedy, gdy ostatnia paczka zawiera posty >= cutoff_ts i nie doszła jeszcze do starszych nieprzypiętych postów."""
     if not batch_history:
         return False
     latest = batch_history[-1]
     if not latest["has_next_page"]:
-        return True
-    return any(
+        return False
+    ma_nowy_post = any(
+        p["taken_at"] is not None and p["taken_at"] >= cutoff_ts
+        for p in latest["posts"]
+    )
+    if not ma_nowy_post:
+        return False
+    doszedl_do_starszego = any(
         not p["pinned"] and p["taken_at"] is not None and p["taken_at"] < cutoff_ts
         for p in latest["posts"]
     )
+    return not doszedl_do_starszego
 
 
 def _wyciagnij_statystyki_z_naglowka(page, username: str) -> tuple[int, int, int]:
@@ -207,85 +214,101 @@ def _awaryjny_odczyt_postow(page, username: str, cutoff_ts: int, max_posts: int 
     return zebrane
 
 
+def _uruchom_przegladarke(p, proby: int = 3):
+    """Uruchamia Chromium z ponowieniem próby na wypadek przejściowego błędu startu."""
+    ostatni_blad = None
+    for proba in range(1, proby + 1):
+        try:
+            return p.chromium.launch(
+                headless=True,
+                args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"],
+            )
+        except Exception as e:
+            ostatni_blad = e
+            print(f"[{time.ctime()}]⚠️ Nieudany start przeglądarki (próba {proba}/{proby}): {e}")
+            time.sleep(2)
+    raise ostatni_blad
+
+
 def zbadaj_profil(username: str, nazwa_konta: str):
     """Pobiera statystyki profilu oraz analizuje posty od daty POSTS_SINCE."""
     print(f"[{time.ctime()}]⚡️ Badam profil: @{username} ({nazwa_konta})...")
     cutoff_ts = int(POSTS_SINCE.timestamp())
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=True,
-            args=["--no-sandbox", "--disable-dev-shm-usage"],
-        )
-        context = browser.new_context(
-            storage_state=STATE_PATH,
-            user_agent=(
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/122.0.0.0 Safari/537.36"
-            ),
-        )
-        page = context.pages[0] if context.pages else context.new_page()
-
-        user_data: dict = {}
-        posts_by_code: dict[str, dict] = {}
-        batch_history: list[dict] = []
-
-        def on_response(resp):
-            if "graphql" not in resp.url or resp.status != 200:
-                return
-            try:
-                payload = json.loads(resp.text())
-            except Exception:
-                return
-            data = payload.get("data")
-            if not isinstance(data, dict):
-                return
-
-            u = data.get("user")
-            if isinstance(u, dict) and "follower_count" in u:
-                resp_user = (u.get("username") or "").lower()
-                if not resp_user or resp_user == username.lower():
-                    user_data.update(u)
-
-            conn = data.get("xdt_api__v1__feed__user_timeline_graphql_connection")
-            if isinstance(conn, dict) and isinstance(conn.get("edges"), list):
-                page_info = conn.get("page_info") or {}
-                batch_posts = []
-                for edge in conn["edges"]:
-                    node = edge.get("node") if isinstance(edge, dict) else None
-                    if not isinstance(node, dict):
-                        continue
-                    code = node.get("code") or str(node.get("pk") or node.get("id") or "")
-                    if not code:
-                        continue
-                    taken_at = node.get("taken_at")
-                    likes = node.get("like_count")
-                    comments = node.get("comment_count")
-                    owner_username = ((node.get("user") or {}).get("username") or "").lower()
-                    coauthors = node.get("coauthor_producers") or []
-                    is_collab = bool(coauthors) or (
-                        bool(owner_username) and owner_username != username.lower()
-                    )
-                    post_obj = {
-                        "code": code,
-                        "taken_at": int(taken_at) if taken_at is not None else None,
-                        "likes": max(0, int(likes)) if likes is not None else 0,
-                        "comments": max(0, int(comments)) if comments is not None else 0,
-                        "pinned": bool(node.get("timeline_pinned_user_ids")),
-                        "is_collab": is_collab,
-                    }
-                    posts_by_code[code] = post_obj
-                    batch_posts.append(post_obj)
-
-                batch_history.append({
-                    "posts": batch_posts,
-                    "has_next_page": bool(page_info.get("has_next_page")),
-                })
-
-        page.on("response", on_response)
-
+        browser = None
+        context = None
+        page = None
         try:
+            browser = _uruchom_przegladarke(p)
+            context = browser.new_context(
+                storage_state=STATE_PATH,
+                user_agent=(
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) "
+                    "Chrome/122.0.0.0 Safari/537.36"
+                ),
+            )
+            page = context.pages[0] if context.pages else context.new_page()
+
+            user_data: dict = {}
+            posts_by_code: dict[str, dict] = {}
+            batch_history: list[dict] = []
+
+            def on_response(resp):
+                if "graphql" not in resp.url or resp.status != 200:
+                    return
+                try:
+                    payload = json.loads(resp.text())
+                except Exception:
+                    return
+                data = payload.get("data")
+                if not isinstance(data, dict):
+                    return
+
+                u = data.get("user")
+                if isinstance(u, dict) and "follower_count" in u:
+                    resp_user = (u.get("username") or "").lower()
+                    if not resp_user or resp_user == username.lower():
+                        user_data.update(u)
+
+                conn = data.get("xdt_api__v1__feed__user_timeline_graphql_connection")
+                if isinstance(conn, dict) and isinstance(conn.get("edges"), list):
+                    page_info = conn.get("page_info") or {}
+                    batch_posts = []
+                    for edge in conn["edges"]:
+                        node = edge.get("node") if isinstance(edge, dict) else None
+                        if not isinstance(node, dict):
+                            continue
+                        code = node.get("code") or str(node.get("pk") or node.get("id") or "")
+                        if not code:
+                            continue
+                        taken_at = node.get("taken_at")
+                        likes = node.get("like_count")
+                        comments = node.get("comment_count")
+                        owner_username = ((node.get("user") or {}).get("username") or "").lower()
+                        coauthors = node.get("coauthor_producers") or []
+                        is_collab = bool(coauthors) or (
+                            bool(owner_username) and owner_username != username.lower()
+                        )
+                        post_obj = {
+                            "code": code,
+                            "taken_at": int(taken_at) if taken_at is not None else None,
+                            "likes": max(0, int(likes)) if likes is not None else 0,
+                            "comments": max(0, int(comments)) if comments is not None else 0,
+                            "pinned": bool(node.get("timeline_pinned_user_ids")),
+                            "is_collab": is_collab,
+                        }
+                        posts_by_code[code] = post_obj
+                        batch_posts.append(post_obj)
+
+                    batch_history.append({
+                        "posts": batch_posts,
+                        "has_next_page": bool(page_info.get("has_next_page")),
+                    })
+
+            page.on("response", on_response)
+
             while True:
                 user_data.clear()
                 posts_by_code.clear()
@@ -337,7 +360,7 @@ def zbadaj_profil(username: str, nazwa_konta: str):
             if posty > 0 and not is_private:
                 if batch_history:
                     scroll_count = 0
-                    while scroll_count < 30 and not _osiagnieto_granice_daty(batch_history, cutoff_ts):
+                    while scroll_count < 30 and _czy_scrollowac_dalej(batch_history, cutoff_ts):
                         prev_batches = len(batch_history)
                         page.keyboard.press("End")
                         for _ in range(25):
@@ -411,9 +434,10 @@ def zbadaj_profil(username: str, nazwa_konta: str):
                 "biography": user_data.get("biography") or "",
                 "website": user_data.get("external_url") or "",
                 "local_profile_picture": local_pic,
+                "profile_media_count": posty,
                 "followers_count": followersi,
                 "follows_count": following,
-                "total_media_count": posty,
+                "total_media_count": zbadane_posty,
                 "analyzed_posts": zbadane_posty,
                 "total_likes_analyzed": laczne_lajki,
                 "total_comments_analyzed": laczne_komentarze,
@@ -431,21 +455,23 @@ def zbadaj_profil(username: str, nazwa_konta: str):
             context.storage_state(path=STATE_PATH)
         except Exception as e:
             os.makedirs(UPDATES_DIR, exist_ok=True)
-            if not page.is_closed():
+            if page is not None and not page.is_closed():
                 try:
                     page.screenshot(path=os.path.join(UPDATES_DIR, f"error_{username}.png"))
                 except Exception:
                     pass
             print(f"\n❌ Błąd dla @{username}: {e}")
         finally:
-            try:
-                context.close()
-            except Exception:
-                pass
-            try:
-                browser.close()
-            except Exception:
-                pass
+            if context is not None:
+                try:
+                    context.close()
+                except Exception:
+                    pass
+            if browser is not None:
+                try:
+                    browser.close()
+                except Exception:
+                    pass
 
 
 if __name__ == "__main__":

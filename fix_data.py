@@ -17,6 +17,7 @@ METADATA_KEYS = {
     "biography",
     "website",
     "local_profile_picture",
+    "profile_media_count",
 }
 
 
