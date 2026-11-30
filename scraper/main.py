@@ -1,233 +1,398 @@
 import re
 import json
 import os
-from datetime import datetime, timezone
-from playwright.sync_api import sync_playwright # type: ignore
+from datetime import datetime, timedelta, timezone
+from playwright.sync_api import sync_playwright  # type: ignore
 import time
 import random
+
 os.environ["NODE_OPTIONS"] = "--no-deprecation"
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+STATE_PATH = os.path.join(BASE_DIR, "state.json")
+UPDATES_DIR = os.path.join(BASE_DIR, "updejty")
+AVATARS_DIR = os.path.join(BASE_DIR, "avatars")
+
+# Zliczamy wyłącznie posty opublikowane od 20 listopada 2026 (CET = UTC+1)
+POSTS_SINCE = datetime(2026, 11, 20, 0, 0, 0, tzinfo=timezone(timedelta(hours=1)))
 
 instagram_handles = {
-    "Cockroach Pulp Games": "cockroachpulp_games",
-    "St. Barbara Studio's": "st.bstudios",
+    "Platform Ten": "platform_ten_",
+    "Believe": "we.believestudio",
+    "Koło Naukowe NaN++": "nanplusplus",
+    "Projekt Agrest": "projektagrest",
+    "POLIMED": "polimed_games",
+    "Evil Babies": "evil.babies.studios",
     "Catnip Addict": "studiocatnipaddict",
-    "Table Entertainment": "tableentertainment",
-    "Elektryk Entertainment": "temple_of_echoes",
-    "PixelFlower": "theotherworld_pixelflower",
-    "ZetaIT": "zetait_",
-    "Playground": "playgroundxstudio",
-    "Fundacja Teatrikon": "fundacja.teatrikon",
-    "Turniej Trójgamiczny": "turniejtrojgamiczny",
-    "Alotis": "alotis_crew",
-    "Artificail Idiots": "artificial_idiots_t3g",
-    "Getaway Games": "getaway_games",
-    "Knedle": "knedle_t3g",
-    "Komornicy": "vindigators",
-    "Żegluga za Komputerem": "zegluga.za_komputerem",
-    "Mechan": "mechant3g",
-    "Dark District": "darkdistrict.zst",
-    "JVELK": "jvelk_",
-    "MechaKoty": "mechakoty",
-    "Monochrome Studio": "monochromestudiodev",
-    "PJTeam": "pjteam.official",
-    "Polar Bears Inc.": "polar.bears.inc",
-    "FC Royal Mońki": "royalmonki",
-    "Stokrotki": "stokrotkigamedev",
-    "BronkDEV": "studio_bronkdevu",
-    "Cheerful Studio": "cheerfulstudioofficial"
+    "5TRUMYK": "5trumyk",
 }
 
-def losowy_czas(min_ms, max_ms):
-    """Zwraca losowy czas w milisekundach do użycia w wait_for_timeout"""
+
+def losowy_czas(min_ms: int, max_ms: int) -> int:
+    """Zwraca losowy czas w milisekundach do użycia w wait_for_timeout."""
     return random.randint(min_ms, max_ms)
 
+
 def wyciagnij_liczbe(tekst: str) -> int:
-    """Zamienia tekst (np. '1,2 tys.', '1.5M', '1 234') na czystą liczbę (int)"""
+    """Zamienia tekst (np. '1,2 tys.', '1.5M', '1 234') na czystą liczbę (int)."""
     if not tekst:
         return 0
-    t = tekst.lower().replace(' ', '').replace('\u00a0', '').replace(',', '.')
+    t = tekst.lower().replace(" ", "").replace("\u00a0", "").replace(",", ".")
     try:
-        if 'tys' in t or 'k' in t:
-            t = re.sub(r'[^\d.]', '', t)
+        if "tys" in t or "k" in t:
+            t = re.sub(r"[^\d.]", "", t)
             return int(float(t) * 1000)
-        elif 'm' in t or 'mln' in t:
-            t = re.sub(r'[^\d.]', '', t)
+        elif "m" in t or "mln" in t:
+            t = re.sub(r"[^\d.]", "", t)
             return int(float(t) * 1000000)
         else:
-            t = re.sub(r'\D', '', t)
+            t = re.sub(r"\D", "", t)
             return int(t) if t else 0
     except ValueError:
         return 0
-def zapisz_do_json(username: str, dane: dict, folder="updejty", nazwa_konta=None):
-    """Zapisuje dane do najnowszego pliku updateX.json lub tworzy nowy"""
-    
-    # 1. Tworzymy folder, jeśli nie istnieje
-    if not os.path.exists(folder):
-        os.makedirs(folder)
 
-    # 2. Szukamy istniejących plików updateX.json
-    pliki = [f for f in os.listdir(folder) if re.match(r'update\d+\.json', f)]
-    
+
+def zapisz_do_json(dane: dict, nazwa_konta: str, folder: str = UPDATES_DIR):
+    """Zapisuje dane do najnowszego pliku updateX.json lub tworzy kolejny numer."""
+    os.makedirs(folder, exist_ok=True)
+
+    pliki = [f for f in os.listdir(folder) if re.match(r"update\d+\.json$", f)]
     if not pliki:
         nastepny_numer = 1
     else:
-        # Wyciągamy numery i znajdujemy najwyższy
-        numery = [int(re.search(r'(\d+)', f).group()) for f in pliki]
+        numery = [int(re.search(r"(\d+)", f).group()) for f in pliki]
         nastepny_numer = max(numery)
 
     sciezka_pliku = os.path.join(folder, f"update{nastepny_numer}.json")
 
-    # 3. Odczytujemy aktualną zawartość
     zawartosc = {}
     if os.path.exists(sciezka_pliku):
         try:
-            with open(sciezka_pliku, 'r', encoding='utf-8') as f:
+            with open(sciezka_pliku, "r", encoding="utf-8") as f:
                 zawartosc = json.load(f)
         except json.JSONDecodeError:
-            pass
+            zawartosc = {}
 
-    # 4. LOGIKA NOWEGO PLIKU:
-    # Jeśli nazwa_konta już istnieje w tym pliku, to znaczy, że zaczęliśmy nową sesję skanowania
-    # i chcemy stworzyć nowy plik update (np. update2.json), zamiast nadpisywać stare dane z tego tygodnia.
     if nazwa_konta in zawartosc:
         nastepny_numer += 1
         sciezka_pliku = os.path.join(folder, f"update{nastepny_numer}.json")
-        zawartosc = {} # Czyścimy dla nowego pliku
+        zawartosc = {}
 
-    # 5. Aktualizujemy dane
     zawartosc[nazwa_konta] = dane
 
-    # 6. Zapisujemy
-    with open(sciezka_pliku, 'w', encoding='utf-8') as f:
+    with open(sciezka_pliku, "w", encoding="utf-8") as f:
         json.dump(zawartosc, f, indent=4, ensure_ascii=False)
-    
+
     print(f"[{time.ctime()}]💾 Dane '{nazwa_konta}' zapisane w: {sciezka_pliku}")
 
 
+def pobierz_avatar(context, username: str, pic_url: str | None) -> str | None:
+    """Pobiera zdjęcie profilowe do scraper/avatars/ i zwraca ścieżkę publiczną dla frontendu."""
+    if not pic_url:
+        return None
+    os.makedirs(AVATARS_DIR, exist_ok=True)
+    avatar_filename = f"{username}.jpg"
+    avatar_path = os.path.join(AVATARS_DIR, avatar_filename)
+    try:
+        resp = context.request.get(pic_url, timeout=15000)
+        if resp.ok:
+            with open(avatar_path, "wb") as f:
+                f.write(resp.body())
+            return f"/avatars/{avatar_filename}"
+    except Exception as e:
+        print(f"[{time.ctime()}]⚠️ Nie udało się pobrać avatara dla @{username}: {e}")
+    return f"/avatars/{avatar_filename}" if os.path.exists(avatar_path) else None
 
-def zbadaj_profil(username: str, nazwa_konta: str = None):
-    print(f"[{time.ctime()}]⚡️Podłączam się do Chrome'a i badam profil: @{username}...")
-    user_data_dir = "./browser_data"
-    with sync_playwright() as p:
+
+def _osiagnieto_granice_daty(batch_history: list[dict], cutoff_ts: int) -> bool:
+    """Sprawdza, czy najnowsza paczka postów przekroczyła datę graniczną (ignorując przypięte posty)."""
+    if not batch_history:
+        return False
+    latest = batch_history[-1]
+    if not latest["has_next_page"]:
+        return True
+    return any(
+        not p["pinned"] and p["taken_at"] is not None and p["taken_at"] < cutoff_ts
+        for p in latest["posts"]
+    )
+
+
+def _wyciagnij_statystyki_z_naglowka(page, username: str) -> tuple[int, int, int]:
+    """Awaryjnie wyciąga liczbę postów, obserwujących i obserwowanych z nagłówka HTML."""
+    posty, followersi, following = 0, 0, 0
+    try:
+        sekcja_danych = page.locator("header section").nth(1)
+        pelny_tekst = sekcja_danych.inner_text()
+        followers_match = re.search(
+            r"([\d\s.,\xa0]+)\s*(?:follower|obserwujący|obserwujących)",
+            pelny_tekst,
+            re.IGNORECASE,
+        )
+        if followers_match:
+            followersi = wyciagnij_liczbe(followers_match.group(1))
+
+        following_match = re.search(
+            r"([\d\s.,\xa0]+)\s*(?:following|obserwowani|obserwuje)",
+            pelny_tekst,
+            re.IGNORECASE,
+        )
+        if following_match:
+            following = wyciagnij_liczbe(following_match.group(1))
+
+        posty_match = re.search(r"([\d\s,\.]+)\s*post", pelny_tekst.lower())
+        if posty_match:
+            posty = wyciagnij_liczbe(posty_match.group(1))
+    except Exception as e:
+        print(f"[{time.ctime()}]❌ Błąd awaryjnego odczytu statystyk dla @{username}: {e}")
+    return posty, followersi, following
+
+
+def _awaryjny_odczyt_postow(page, cutoff_ts: int, max_posts: int = 30) -> list[dict]:
+    """Awaryjnie skanuje posty przez kliknięcie miniatury i odczyt <time datetime> z modala."""
+    selektor_postow = 'a[href*="/p/"], a[href*="/reel/"]'
+    if page.locator(selektor_postow).count() == 0:
+        return []
+
+    zebrane = []
+    seen_hrefs = set()
+    posty_w_siatce = page.locator(selektor_postow).all()[:max_posts]
+
+    for post in posty_w_siatce:
+        href = post.get_attribute("href")
+        if not href or href in seen_hrefs:
+            continue
+        seen_hrefs.add(href)
+
+        post.scroll_into_view_if_needed()
+        post.hover()
+        page.wait_for_timeout(losowy_czas(350, 700))
+        dane_hover = post.locator("ul li").all_inner_texts()
+        likes = wyciagnij_liczbe(dane_hover[0]) if len(dane_hover) >= 1 else 0
+        comments = wyciagnij_liczbe(dane_hover[1]) if len(dane_hover) >= 2 else 0
+
+        is_pinned = post.locator('svg[aria-label*="Pinned"], svg[aria-label*="Przypięt"]').count() > 0
+
+        taken_at = None
         try:
-            browser = p.chromium.launch(
-                headless=True,
-                args=["--no-sandbox", "--disable-dev-shm-usage"]
-            )
-            context = browser.new_context(
-                storage_state="state.json",
-                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-            )
-            
-            page = context.pages[0] if context.pages else context.new_page()
+            post.click()
+            time_el = page.locator('div[role="dialog"] time[datetime], article time[datetime]').first
+            time_el.wait_for(state="visible", timeout=5000)
+            dt_str = time_el.get_attribute("datetime")
+            if dt_str:
+                taken_at = int(datetime.fromisoformat(dt_str.replace("Z", "+00:00")).timestamp())
+        except Exception:
+            pass
+        finally:
+            try:
+                page.keyboard.press("Escape")
+                page.wait_for_timeout(300)
+            except Exception:
+                pass
+
+        if taken_at is not None:
+            if taken_at >= cutoff_ts:
+                zebrane.append({
+                    "code": href,
+                    "taken_at": taken_at,
+                    "likes": likes,
+                    "comments": comments,
+                    "pinned": is_pinned,
+                })
+            elif not is_pinned:
+                break
+
+    return zebrane
+
+
+def zbadaj_profil(username: str, nazwa_konta: str):
+    """Pobiera statystyki profilu oraz analizuje posty od daty POSTS_SINCE."""
+    print(f"[{time.ctime()}]⚡️ Badam profil: @{username} ({nazwa_konta})...")
+    cutoff_ts = int(POSTS_SINCE.timestamp())
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            headless=True,
+            args=["--no-sandbox", "--disable-dev-shm-usage"],
+        )
+        context = browser.new_context(
+            storage_state=STATE_PATH,
+            user_agent=(
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/122.0.0.0 Safari/537.36"
+            ),
+        )
+        page = context.pages[0] if context.pages else context.new_page()
+
+        user_data: dict = {}
+        posts_by_code: dict[str, dict] = {}
+        batch_history: list[dict] = []
+
+        def on_response(resp):
+            if "graphql" not in resp.url or resp.status != 200:
+                return
+            try:
+                payload = json.loads(resp.text())
+            except Exception:
+                return
+            data = payload.get("data")
+            if not isinstance(data, dict):
+                return
+
+            u = data.get("user")
+            if isinstance(u, dict) and "follower_count" in u:
+                resp_user = (u.get("username") or "").lower()
+                if not resp_user or resp_user == username.lower():
+                    user_data.update(u)
+
+            conn = data.get("xdt_api__v1__feed__user_timeline_graphql_connection")
+            if isinstance(conn, dict) and isinstance(conn.get("edges"), list):
+                page_info = conn.get("page_info") or {}
+                batch_posts = []
+                for edge in conn["edges"]:
+                    node = edge.get("node") if isinstance(edge, dict) else None
+                    if not isinstance(node, dict):
+                        continue
+                    code = node.get("code") or str(node.get("pk") or node.get("id") or "")
+                    if not code:
+                        continue
+                    taken_at = node.get("taken_at")
+                    likes = node.get("like_count")
+                    comments = node.get("comment_count")
+                    post_obj = {
+                        "code": code,
+                        "taken_at": int(taken_at) if taken_at is not None else None,
+                        "likes": max(0, int(likes)) if likes is not None else 0,
+                        "comments": max(0, int(comments)) if comments is not None else 0,
+                        "pinned": bool(node.get("timeline_pinned_user_ids")),
+                    }
+                    posts_by_code[code] = post_obj
+                    batch_posts.append(post_obj)
+
+                batch_history.append({
+                    "posts": batch_posts,
+                    "has_next_page": bool(page_info.get("has_next_page")),
+                })
+
+        page.on("response", on_response)
+
+        try:
             while True:
+                user_data.clear()
+                posts_by_code.clear()
+                batch_history.clear()
+
                 page.goto(f"https://www.instagram.com/{username}/", wait_until="domcontentloaded")
                 try:
-                    # Szukamy przycisku "Dismiss" (lub "Odrzuć" w polskim interfejsie)
-                    # Używamy partial text (bez exact=True), żeby wyłapać różne warianty
-                    btn_dismiss = page.locator('button:has-text("Dismiss"), button:has-text("Odrzuć"), div[role="button"]:has-text("Dismiss")').first
-                    
-                    # Czekamy max 4 sekundy na pojawienie się okienka (nie blokujemy skryptu na długo, gdy okienka nie ma)
+                    btn_dismiss = page.locator(
+                        'button:has-text("Dismiss"), button:has-text("Odrzuć"), div[role="button"]:has-text("Dismiss")'
+                    ).first
                     btn_dismiss.wait_for(state="visible", timeout=4000)
-                    
-                    print(f"[{time.ctime()}] 🚨 Instagram rzucił okienkiem o automatyzacji! Klikam i chłodzę skrypt na 1-2 minuty...")
+                    print(
+                        f"[{time.ctime()}] 🚨 Instagram wyświetlił komunikat o automatyzacji! "
+                        "Klikam i chłodzę skrypt na 1-2 minuty..."
+                    )
                     btn_dismiss.click()
-                    
                     page.wait_for_timeout(losowy_czas(60000, 120000))
                     continue
-                        
                 except Exception:
                     break
-            # 1. POBIERANIE GŁÓWNYCH STATYSTYK (Posty, Followers, Following)
-            page.wait_for_selector('header', timeout=10000)
-            
-            # Zakładamy, że pierwsza znaleziona sekcja z tekstem to ta z danymi
-            sekcja_danych = page.locator('header section').nth(1)
-            pelny_tekst = sekcja_danych.inner_text()
-            posty, followersi, following = 0, 0, 0
-            
-            try:
-                # Szukamy followersów
-                followers_match = re.search(r'([\d\s.,\xa0]+)\s*(?:follower|obserwujący|obserwujących)', pelny_tekst, re.IGNORECASE)
-                if followers_match:
-                    # Próbujemy najpierw wyciągnąć dokładną liczbę z atrybutu 'title' (jeśli najedziemy na element)
-                    # ale skoro chcemy regex, to bierzemy to co złapał match
-                    followersi = wyciagnij_liczbe(followers_match.group(1))
-                
-                # Szukamy obserwowanych (following)
-                following_loc = sekcja_danych.locator('a[href*="/following/"] span').first
-                following_match = re.search(r'([\d\s.,\xa0]+)\s*(?:following|obserwowani|obserwuje)', pelny_tekst, re.IGNORECASE)
-                if following_match:
-                    following = wyciagnij_liczbe(following_match.group(1))
-                print(f"[{time.ctime()}]📊 Statystyki dla @{username}: Followers={followersi}, Following={following}")
-                # Szukamy postów (regexem w tekście)
-                wszystkie_teksty = sekcja_danych.inner_text().lower()
-                posty_match = re.search(r'([\d\s,\.]+)\s*post', wszystkie_teksty)
-                if posty_match:
-                    posty = wyciagnij_liczbe(posty_match.group(1))
-                    
-            except Exception as e:
-                print(f"[{time.ctime()}]❌ Błąd przy wyciąganiu statystyk: {e}")
 
-            # 2. POBIERANIE POSTÓW (Ze scrollowaniem)
-            selektor_postow = 'a[href*="/p/"], a[href*="/reel/"]'
-            page.wait_for_selector(selektor_postow, timeout=10000)
-            
-            docelowa_liczba_postow = 30
-            # print(f"\n🔍 Skanuję ostatnie posty (przewijam stronę)...")
-            
-            while True:
-                # print(f"Znaleziono {page.locator(selektor_postow).count()} postów...")
-                aktualna_liczba = page.locator(selektor_postow).count()
-                if aktualna_liczba >= docelowa_liczba_postow:
+            if page.locator('input[name="username"]').count() > 0:
+                raise RuntimeError("Sesja Instagram wygasła — uruchom ponownie get_state.py.")
+
+            page.wait_for_selector("header", timeout=15000)
+
+            # Czekamy krótko na dociągnięcie początkowego GraphQL (profil + pierwsza paczka postów)
+            for _ in range(24):
+                got_user = "follower_count" in user_data
+                got_timeline = bool(batch_history) or user_data.get("is_private") or user_data.get("media_count") == 0
+                if got_user and got_timeline:
                     break
-                if posty>3:
-                    page.keyboard.press("End")
-                page.wait_for_timeout(losowy_czas(4000, 7000))
-                if page.locator(selektor_postow).count() == aktualna_liczba:
-                    break # Koniec profilu
-                    
-            posty_w_siatce = page.locator(selektor_postow).all()[:docelowa_liczba_postow]
-            laczne_lajki = 0
-            laczne_komentarze = 0
-            zbadane_posty = 0
-            
-            page.wait_for_timeout(500)
-            posty_w_siatce[0].scroll_into_view_if_needed()
-            page.wait_for_timeout(500)
-            
-            
-            for post in posty_w_siatce:
-                post.hover()
-                page.wait_for_timeout(losowy_czas(400, 800)) 
-                dane_hover = post.locator('ul li').all_inner_texts()
-                
-                if len(dane_hover) >= 2:
-                    laczne_lajki += wyciagnij_liczbe(dane_hover[0])
-                    laczne_komentarze += wyciagnij_liczbe(dane_hover[1])
-                    zbadane_posty += 1
-                # print(f"Post {zbadane_posty}/{len(posty_w_siatce)}: Lajki={dane_hover[0]}, Komentarze={dane_hover[1]}")
-            page.close()
-            
-            # 3. OBLICZANIE WSKAŹNIKÓW I FORMATOWANIE DO JSON
-            # Zabezpieczenia przed dzieleniem przez zero (dywizja przez 0 wywala program)
-            avg_likes = (laczne_lajki / zbadane_posty) if zbadane_posty > 0 else 0
-            avg_comments = (laczne_komentarze / zbadane_posty) if zbadane_posty > 0 else 0
-            
-            # Engagement Rate = ((Średnia lajków + Średnia komentarzy) / Followers) * 100
-            if followersi > 0 and zbadane_posty > 0:
-                engagement_rate = ((avg_likes + avg_comments) / followersi) * 100
+                page.wait_for_timeout(250)
+
+            if "follower_count" in user_data:
+                followersi = int(user_data.get("follower_count") or 0)
+                following = int(user_data.get("following_count") or 0)
+                posty = int(user_data.get("media_count") or 0)
             else:
-                engagement_rate = 0
-                
-            comments_to_likes = (laczne_komentarze / laczne_lajki * 100) if laczne_lajki > 0 else 0
-            foll_to_foll_ratio = (followersi / following) if following > 0 else 0
-            
-            # Aktualny czas w formacie UTC ISO 8601
-            aktualny_czas = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000000Z")
+                posty, followersi, following = _wyciagnij_statystyki_z_naglowka(page, username)
+
+            print(
+                f"[{time.ctime()}]📊 Statystyki dla @{username}: "
+                f"Followers={followersi}, Following={following}, Posts={posty}"
+            )
+
+            # Dalsze scrollowanie tylko wtedy, gdy istnieją kolejne strony i nie przekroczyliśmy jeszcze daty granicznej
+            is_private = bool(user_data.get("is_private"))
+            if posty > 0 and not is_private:
+                if batch_history:
+                    scroll_count = 0
+                    while scroll_count < 30 and not _osiagnieto_granice_daty(batch_history, cutoff_ts):
+                        prev_batches = len(batch_history)
+                        page.keyboard.press("End")
+                        for _ in range(25):
+                            if len(batch_history) > prev_batches:
+                                break
+                            page.wait_for_timeout(300)
+                        if len(batch_history) == prev_batches:
+                            break
+                        scroll_count += 1
+                        page.wait_for_timeout(losowy_czas(1500, 3000))
+
+                    recent_posts = [
+                        post for post in posts_by_code.values()
+                        if post["taken_at"] is not None and post["taken_at"] >= cutoff_ts
+                    ]
+                else:
+                    print(
+                        f"[{time.ctime()}]⚠️ Brak odpowiedzi GraphQL dla postów @{username}, "
+                        "używam awaryjnego odczytu DOM..."
+                    )
+                    recent_posts = _awaryjny_odczyt_postow(page, cutoff_ts)
+            else:
+                recent_posts = []
+
+            zbadane_posty = len(recent_posts)
+            laczne_lajki = sum(p["likes"] for p in recent_posts)
+            laczne_komentarze = sum(p["comments"] for p in recent_posts)
+
+            print(
+                f"[{time.ctime()}]🗓️ Posty od {POSTS_SINCE.strftime('%Y-%m-%d')} dla @{username}: "
+                f"{zbadane_posty} (lajki={laczne_lajki}, komentarze={laczne_komentarze})"
+            )
+
+            pic_url = (
+                (user_data.get("hd_profile_pic_url_info") or {}).get("url")
+                or user_data.get("profile_pic_url")
+            )
+            local_pic = pobierz_avatar(context, username, pic_url)
+
+            avg_likes = (laczne_lajki / zbadane_posty) if zbadane_posty > 0 else 0.0
+            avg_comments = (laczne_komentarze / zbadane_posty) if zbadane_posty > 0 else 0.0
+            engagement_rate = (
+                ((avg_likes + avg_comments) / followersi) * 100
+                if followersi > 0 and zbadane_posty > 0
+                else 0.0
+            )
+            comments_to_likes = (laczne_komentarze / laczne_lajki * 100) if laczne_lajki > 0 else 0.0
+            foll_to_foll_ratio = (followersi / following) if following > 0 else 0.0
+
+            now_utc = datetime.now(timezone.utc)
+            days_since_cutoff = max(
+                (now_utc - POSTS_SINCE.astimezone(timezone.utc)).total_seconds() / 86400.0,
+                1.0,
+            )
+            weekly_posts = zbadane_posty / (days_since_cutoff / 7.0)
+            aktualny_czas = now_utc.strftime("%Y-%m-%dT%H:%M:%S.000000Z")
 
             gotowy_json = {
+                "id": str(user_data.get("pk") or user_data.get("id") or "") or None,
+                "username": user_data.get("username") or username,
+                "name": user_data.get("full_name") or nazwa_konta,
+                "biography": user_data.get("biography") or "",
+                "website": user_data.get("external_url") or "",
+                "local_profile_picture": local_pic,
                 "followers_count": followersi,
                 "follows_count": following,
                 "total_media_count": posty,
@@ -237,29 +402,40 @@ def zbadaj_profil(username: str, nazwa_konta: str = None):
                 "average_likes": f"{avg_likes:.1f}",
                 "average_comments": f"{avg_comments:.1f}",
                 "engagement_rate": f"{engagement_rate:.3f}",
-                "weekly_posts": "0.00", # Ustawione na sztywno, bo Playwright w trybie hover nie widzi dat postów
+                "weekly_posts": f"{weekly_posts:.2f}",
                 "comments_to_likes_ratio": f"{comments_to_likes:.3f}",
                 "followers_to_follows_ratio": f"{foll_to_foll_ratio:.2f}",
-                "updated_at": aktualny_czas
+                "updated_at": aktualny_czas,
             }
-            
-            # Zapis do pliku
-            zapisz_do_json(username, gotowy_json, nazwa_konta=nazwa_konta)
-            context.storage_state(path="state.json") 
-            context.close()
+
+            zapisz_do_json(gotowy_json, nazwa_konta=nazwa_konta)
+            context.storage_state(path=STATE_PATH)
         except Exception as e:
-            page.screenshot(path=f"updejty/error_{username}.png") # Zapisze screena tam gdzie jsony
-            print(f"\n❌ Błąd: {e}")
+            os.makedirs(UPDATES_DIR, exist_ok=True)
+            if not page.is_closed():
+                try:
+                    page.screenshot(path=os.path.join(UPDATES_DIR, f"error_{username}.png"))
+                except Exception:
+                    pass
+            print(f"\n❌ Błąd dla @{username}: {e}")
+        finally:
+            try:
+                context.close()
+            except Exception:
+                pass
+            try:
+                browser.close()
+            except Exception:
+                pass
+
 
 if __name__ == "__main__":
-    a = (list(instagram_handles.items()))
-    random.shuffle(a)
-    for nazwa, handle in a:
+    konta = list(instagram_handles.items())
+    random.shuffle(konta)
+    for nazwa, handle in konta:
         if handle:
-            zbadaj_profil(handle,nazwa)
-            time.sleep(losowy_czas(10, 30)) # Krótka przerwa między profilami
+            zbadaj_profil(handle, nazwa)
+            time.sleep(random.randint(10, 20))
         else:
-            print(f"[{time.ctime()}]⚠️  Brak handle'a Instagram dla drużyny '{nazwa}' - pomijam analizę tego profilu.")
-    else:
-        print(f"[{time.ctime()}]✅ Analiza zakończona dla wszystkich drużyn z dostępnymi handle'ami Instagram.")
-        
+            print(f"[{time.ctime()}]⚠️ Brak handle'a Instagram dla drużyny '{nazwa}' - pomijam.")
+    print(f"[{time.ctime()}]✅ Analiza zakończona dla wszystkich profili.")
