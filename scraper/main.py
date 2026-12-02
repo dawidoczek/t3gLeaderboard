@@ -25,6 +25,7 @@ instagram_handles = {
     "Evil Babies": "evil.babies.studios",
     "Catnip Addict": "studiocatnipaddict",
     "5TRUMYK": "5trumyk",
+    "Last Minute": "lastminutegamestudio",
 }
 
 

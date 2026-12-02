@@ -126,5 +126,21 @@
         "comments_to_likes_ratio": "3.448",
         "followers_to_follows_ratio": "1.87",
         "updated_at": "2026-12-02T08:22:59.000000Z"
+    },
+    "Last Minute": {
+        "followers_count": 27,
+        "follows_count": 5,
+        "total_media_count": 0,
+        "analyzed_posts": 0,
+        "total_likes_analyzed": 0,
+        "total_comments_analyzed": 0,
+        "average_likes": "0.0",
+        "average_comments": "0.0",
+        "engagement_rate": "0.000",
+        "avg_post_engagement_rate": "0.000",
+        "weekly_posts": "0.00",
+        "comments_to_likes_ratio": "0.000",
+        "followers_to_follows_ratio": "5.40",
+        "updated_at": "2026-12-02T15:06:29.000000Z"
     }
 }
