@@ -85,6 +85,22 @@
                 "comments_to_likes_ratio": "15.385",
                 "followers_to_follows_ratio": "1.50",
                 "updated_at": "2026-12-03T06:46:59.000000Z"
+            },
+            {
+                "followers_count": 29,
+                "follows_count": 18,
+                "total_media_count": 2,
+                "analyzed_posts": 2,
+                "total_likes_analyzed": 14,
+                "total_comments_analyzed": 2,
+                "average_likes": "7.0",
+                "average_comments": "1.0",
+                "engagement_rate": "68.966",
+                "avg_post_engagement_rate": "27.586",
+                "weekly_posts": "0.98",
+                "comments_to_likes_ratio": "14.286",
+                "followers_to_follows_ratio": "1.61",
+                "updated_at": "2026-12-04T06:31:02.000000Z"
             }
         ]
     },
@@ -174,6 +190,22 @@
                 "comments_to_likes_ratio": "2.439",
                 "followers_to_follows_ratio": "2.52",
                 "updated_at": "2026-12-03T06:46:38.000000Z"
+            },
+            {
+                "followers_count": 67,
+                "follows_count": 25,
+                "total_media_count": 3,
+                "analyzed_posts": 3,
+                "total_likes_analyzed": 89,
+                "total_comments_analyzed": 2,
+                "average_likes": "29.7",
+                "average_comments": "0.7",
+                "engagement_rate": "141.791",
+                "avg_post_engagement_rate": "45.274",
+                "weekly_posts": "1.47",
+                "comments_to_likes_ratio": "2.247",
+                "followers_to_follows_ratio": "2.68",
+                "updated_at": "2026-12-04T06:30:42.000000Z"
             }
         ]
     },
@@ -263,6 +295,22 @@
                 "comments_to_likes_ratio": "0.000",
                 "followers_to_follows_ratio": "4.08",
                 "updated_at": "2026-12-03T06:45:26.000000Z"
+            },
+            {
+                "followers_count": 102,
+                "follows_count": 26,
+                "total_media_count": 0,
+                "analyzed_posts": 0,
+                "total_likes_analyzed": 0,
+                "total_comments_analyzed": 0,
+                "average_likes": "0.0",
+                "average_comments": "0.0",
+                "engagement_rate": "0.000",
+                "avg_post_engagement_rate": "0.000",
+                "weekly_posts": "0.00",
+                "comments_to_likes_ratio": "0.000",
+                "followers_to_follows_ratio": "3.92",
+                "updated_at": "2026-12-04T06:28:28.000000Z"
             }
         ]
     },
@@ -352,6 +400,22 @@
                 "comments_to_likes_ratio": "0.000",
                 "followers_to_follows_ratio": "2.87",
                 "updated_at": "2026-12-03T06:48:03.000000Z"
+            },
+            {
+                "followers_count": 44,
+                "follows_count": 15,
+                "total_media_count": 1,
+                "analyzed_posts": 1,
+                "total_likes_analyzed": 37,
+                "total_comments_analyzed": 0,
+                "average_likes": "37.0",
+                "average_comments": "0.0",
+                "engagement_rate": "84.091",
+                "avg_post_engagement_rate": "84.091",
+                "weekly_posts": "0.49",
+                "comments_to_likes_ratio": "0.000",
+                "followers_to_follows_ratio": "2.93",
+                "updated_at": "2026-12-04T06:29:40.000000Z"
             }
         ]
     },
@@ -362,7 +426,7 @@
         "biography": "we believe in teamwork and fun 🦬\nparticipants of @cyberiada.games 26/27 👾",
         "website": "",
         "local_profile_picture": "/avatars/we.believestudio.jpg",
-        "profile_media_count": 1,
+        "profile_media_count": 2,
         "followers_count": 39,
         "follows_count": 1,
         "total_media_count": 1,
@@ -441,6 +505,22 @@
                 "comments_to_likes_ratio": "4.167",
                 "followers_to_follows_ratio": "22.50",
                 "updated_at": "2026-12-03T06:46:23.000000Z"
+            },
+            {
+                "followers_count": 55,
+                "follows_count": 2,
+                "total_media_count": 2,
+                "analyzed_posts": 2,
+                "total_likes_analyzed": 77,
+                "total_comments_analyzed": 1,
+                "average_likes": "38.5",
+                "average_comments": "0.5",
+                "engagement_rate": "145.455",
+                "avg_post_engagement_rate": "70.909",
+                "weekly_posts": "0.98",
+                "comments_to_likes_ratio": "1.299",
+                "followers_to_follows_ratio": "27.50",
+                "updated_at": "2026-12-04T06:28:45.000000Z"
             }
         ]
     },
@@ -530,6 +610,22 @@
                 "comments_to_likes_ratio": "0.000",
                 "followers_to_follows_ratio": "7.43",
                 "updated_at": "2026-12-03T06:45:46.000000Z"
+            },
+            {
+                "followers_count": 107,
+                "follows_count": 14,
+                "total_media_count": 0,
+                "analyzed_posts": 0,
+                "total_likes_analyzed": 0,
+                "total_comments_analyzed": 0,
+                "average_likes": "0.0",
+                "average_comments": "0.0",
+                "engagement_rate": "0.000",
+                "avg_post_engagement_rate": "0.000",
+                "weekly_posts": "0.00",
+                "comments_to_likes_ratio": "0.000",
+                "followers_to_follows_ratio": "7.64",
+                "updated_at": "2026-12-04T06:30:01.000000Z"
             }
         ]
     },
@@ -626,7 +722,7 @@
         "id": "80342255567",
         "username": "5trumyk",
         "name": "5TRUMYK",
-        "biography": "participant in 26/27 edition of @cyberiada.games \n💪🌊",
+        "biography": "participating in the 26/27 edition of @cyberiada.games \n💪🌊",
         "website": "",
         "local_profile_picture": "/avatars/5trumyk.jpg",
         "profile_media_count": 3,
@@ -708,6 +804,22 @@
                 "comments_to_likes_ratio": "3.175",
                 "followers_to_follows_ratio": "1.92",
                 "updated_at": "2026-12-03T06:47:40.000000Z"
+            },
+            {
+                "followers_count": 53,
+                "follows_count": 26,
+                "total_media_count": 3,
+                "analyzed_posts": 3,
+                "total_likes_analyzed": 65,
+                "total_comments_analyzed": 2,
+                "average_likes": "21.7",
+                "average_comments": "0.7",
+                "engagement_rate": "133.962",
+                "avg_post_engagement_rate": "42.138",
+                "weekly_posts": "1.47",
+                "comments_to_likes_ratio": "3.077",
+                "followers_to_follows_ratio": "2.04",
+                "updated_at": "2026-12-04T06:30:26.000000Z"
             }
         ]
     },
@@ -765,6 +877,22 @@
                 "comments_to_likes_ratio": "0.000",
                 "followers_to_follows_ratio": "5.80",
                 "updated_at": "2026-12-03T06:46:04.000000Z"
+            },
+            {
+                "followers_count": 31,
+                "follows_count": 5,
+                "total_media_count": 0,
+                "analyzed_posts": 0,
+                "total_likes_analyzed": 0,
+                "total_comments_analyzed": 0,
+                "average_likes": "0.0",
+                "average_comments": "0.0",
+                "engagement_rate": "0.000",
+                "avg_post_engagement_rate": "0.000",
+                "weekly_posts": "0.00",
+                "comments_to_likes_ratio": "0.000",
+                "followers_to_follows_ratio": "6.20",
+                "updated_at": "2026-12-04T06:28:03.000000Z"
             }
         ]
     }
