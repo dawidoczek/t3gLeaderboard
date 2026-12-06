@@ -1151,5 +1151,46 @@
                 "updated_at": "2026-12-06T09:17:39.000000Z"
             }
         ]
+    },
+    "Pawns of Destruction": {
+        "id": "14602396164",
+        "username": "pawnsofdestruction",
+        "name": "Odwróć tabele piony na czele",
+        "biography": "Instagram drużyny \"Pawns of Destruction\" biorącej udział w Cyberiadzie",
+        "website": "",
+        "local_profile_picture": "/avatars/pawnsofdestruction.jpg",
+        "profile_media_count": 0,
+        "followers_count": 6,
+        "follows_count": 0,
+        "total_media_count": 0,
+        "analyzed_posts": 0,
+        "total_likes_analyzed": 0,
+        "total_comments_analyzed": 0,
+        "average_likes": "0.0",
+        "average_comments": "0.0",
+        "engagement_rate": "0.000",
+        "avg_post_engagement_rate": "0.000",
+        "weekly_posts": "0.00",
+        "comments_to_likes_ratio": "0.000",
+        "followers_to_follows_ratio": "0.00",
+        "updated_at": "2026-12-06T18:21:59.000000Z",
+        "updates": [
+            {
+                "followers_count": 6,
+                "follows_count": 0,
+                "total_media_count": 0,
+                "analyzed_posts": 0,
+                "total_likes_analyzed": 0,
+                "total_comments_analyzed": 0,
+                "average_likes": "0.0",
+                "average_comments": "0.0",
+                "engagement_rate": "0.000",
+                "avg_post_engagement_rate": "0.000",
+                "weekly_posts": "0.00",
+                "comments_to_likes_ratio": "0.000",
+                "followers_to_follows_ratio": "0.00",
+                "updated_at": "2026-12-06T18:21:59.000000Z"
+            }
+        ]
     }
 }
