@@ -823,12 +823,12 @@
     },
     "Evil Babies": {
         "id": "69144736350",
-        "username": "evil.babies.studios",
+        "username": "evil._.babies",
         "name": "Evil Babies",
-        "biography": "Jesteśmy drużyną biorącą udział w @cyberiada.games 2026/2027 - Baza Czarta 👺\nZapraszamy do śledzenia naszego projektu \"Wicked Souls\" i jego postępu 🔥",
+        "biography": "‿̩͙⊱༒︎༻♱༺༒︎⊰‿̩͙ \n       uczestnicy\n@cyberiada.games\n2026/27 - Baza Czarta\n  ── ⋆⋅𖤓⋅⋆ ──\nZaobserwuj Nas! ↻(𓄼 .̀  ̮.́)Ψ",
         "website": "",
-        "local_profile_picture": "/avatars/evil.babies.studios.jpg",
-        "profile_media_count": 0,
+        "local_profile_picture": "/avatars/evil._.babies.jpg",
+        "profile_media_count": 1,
         "followers_count": 22,
         "follows_count": 27,
         "total_media_count": 0,
@@ -907,6 +907,22 @@
                 "comments_to_likes_ratio": "0.000",
                 "followers_to_follows_ratio": "0.83",
                 "updated_at": "2026-12-03T06:47:15.000000Z"
+            },
+            {
+                "followers_count": 53,
+                "follows_count": 32,
+                "total_media_count": 1,
+                "analyzed_posts": 1,
+                "total_likes_analyzed": 46,
+                "total_comments_analyzed": 6,
+                "average_likes": "46.0",
+                "average_comments": "6.0",
+                "engagement_rate": "120.755",
+                "avg_post_engagement_rate": "98.113",
+                "weekly_posts": "0.42",
+                "comments_to_likes_ratio": "13.043",
+                "followers_to_follows_ratio": "1.66",
+                "updated_at": "2026-12-06T18:25:25.000000Z"
             }
         ]
     },

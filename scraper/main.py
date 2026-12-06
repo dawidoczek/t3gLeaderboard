@@ -22,7 +22,7 @@ instagram_handles = {
     "Koło Naukowe NaN++": "nanplusplus",
     "Projekt Agrest": "projektagrest",
     "POLIMED": "polimed_games",
-    "Evil Babies": "evil.babies.studios",
+    "Evil Babies": "evil._.babies",
     "Catnip Addict": "studiocatnipaddict",
     "5TRUMYK": "5trumyk",
     "Last Minute": "lastminutegamestudio",
