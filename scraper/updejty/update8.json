@@ -228,5 +228,28 @@
         "comments_to_likes_ratio": "0.000",
         "followers_to_follows_ratio": "3.96",
         "updated_at": "2026-12-07T09:17:32.000000Z"
+    },
+    "BonżUR": {
+        "id": "62383869564",
+        "username": "bonzur_cyberiada",
+        "name": "BonżUR",
+        "biography": "🥖 BonżUR – gamedev prosto z Rzeszowa reprezentujemy Uniwersytet Rzeszowski\n🕵️‍♂️ Robimy mroczną grę w PRL-u\n☕ Kawa, kod i devlogi z @cyberiada.games",
+        "website": "",
+        "local_profile_picture": "/avatars/bonzur_cyberiada.jpg",
+        "profile_media_count": 1,
+        "followers_count": 9,
+        "follows_count": 4,
+        "total_media_count": 1,
+        "analyzed_posts": 1,
+        "total_likes_analyzed": 4,
+        "total_comments_analyzed": 0,
+        "average_likes": "4.0",
+        "average_comments": "0.0",
+        "engagement_rate": "44.444",
+        "avg_post_engagement_rate": "44.444",
+        "weekly_posts": "0.39",
+        "comments_to_likes_ratio": "0.000",
+        "followers_to_follows_ratio": "2.25",
+        "updated_at": "2026-12-07T22:22:09.000000Z"
     }
 }

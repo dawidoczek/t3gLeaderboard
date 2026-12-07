@@ -27,6 +27,7 @@ instagram_handles = {
     "5TRUMYK": "5trumyk",
     "Last Minute": "lastminutegamestudio",
     "Pawns of Destruction": "pawnsofdestruction",
+    "BonżUR": "bonzur_cyberiada",
 }
 
 
