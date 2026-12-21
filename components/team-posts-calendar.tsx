@@ -32,20 +32,6 @@ const MONTHS_PL = [
   "Listopad",
   "Grudzień",
 ]
-const MONTHS_SHORT_PL = [
-  "Sty",
-  "Lut",
-  "Mar",
-  "Kwi",
-  "Maj",
-  "Cze",
-  "Lip",
-  "Sie",
-  "Wrz",
-  "Paź",
-  "Lis",
-  "Gru",
-]
 
 const WARSAW_DATE_FMT = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Europe/Warsaw",
@@ -192,21 +178,27 @@ export function TeamPostsCalendar({
   }
 
   const isPodium = variant === "podium"
-  const cellHeightClass = rowCount >= 6 ? "h-[17px]" : "h-[19px]"
+  const cellHeightClass = isPodium
+    ? rowCount >= 6
+      ? "h-[26px]"
+      : "h-[28px]"
+    : rowCount >= 6
+      ? "h-[17px]"
+      : "h-[19px]"
 
   const monthGrid = (
     <div className="shrink-0">
-      <div className="flex items-center justify-between gap-1 mb-1">
+      <div className={`flex items-center justify-between gap-1 ${isPodium ? "mb-1.5" : "mb-1"}`}>
         <button
           type="button"
           onClick={goPrevMonth}
           aria-label="Poprzedni miesiąc"
           className="p-0.5 rounded hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors duration-150 cursor-pointer"
         >
-          <ChevronLeft className="w-3.5 h-3.5" />
+          <ChevronLeft className={isPodium ? "w-4 h-4" : "w-3.5 h-3.5"} />
         </button>
-        <span className="text-[11px] font-medium text-foreground truncate">
-          {(isPodium ? MONTHS_SHORT_PL : MONTHS_PL)[viewYM.month]} {viewYM.year}
+        <span className={`${isPodium ? "text-xs" : "text-[11px]"} font-medium text-foreground truncate`}>
+          {MONTHS_PL[viewYM.month]} {viewYM.year}
         </span>
         <button
           type="button"
@@ -214,19 +206,22 @@ export function TeamPostsCalendar({
           aria-label="Następny miesiąc"
           className="p-0.5 rounded hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors duration-150 cursor-pointer"
         >
-          <ChevronRight className="w-3.5 h-3.5" />
+          <ChevronRight className={isPodium ? "w-4 h-4" : "w-3.5 h-3.5"} />
         </button>
       </div>
 
-      <div className="grid grid-cols-7 gap-0.5 mb-0.5 text-center">
+      <div className={`grid grid-cols-7 ${isPodium ? "gap-1 mb-1" : "gap-0.5 mb-0.5"} text-center`}>
         {WEEKDAYS.map((day) => (
-          <div key={day} className="text-[10px] leading-3 text-muted-foreground">
+          <div
+            key={day}
+            className={`${isPodium ? "text-[11px] leading-4" : "text-[10px] leading-3"} text-muted-foreground`}
+          >
             {day}
           </div>
         ))}
       </div>
 
-      <div className="grid grid-cols-7 gap-0.5">
+      <div className={`grid grid-cols-7 ${isPodium ? "gap-1" : "gap-0.5"}`}>
         {Array.from({ length: startOffset }).map((_, idx) => (
           <div key={`empty-${idx}`} className={cellHeightClass} />
         ))}
@@ -245,7 +240,7 @@ export function TeamPostsCalendar({
             return (
               <div
                 key={day}
-                className={`${cellHeightClass} rounded flex items-center justify-center text-[11px] leading-none tabular-nums text-muted-foreground/40 select-none`}
+                className={`${cellHeightClass} rounded flex items-center justify-center ${isPodium ? "text-xs" : "text-[11px]"} leading-none tabular-nums text-muted-foreground/40 select-none`}
               >
                 {day}
               </div>
@@ -253,6 +248,30 @@ export function TeamPostsCalendar({
           }
 
           const postCount = dayPosts!.length
+          const cellClasses = `relative ${cellHeightClass} rounded flex items-center justify-center ${isPodium ? "text-xs" : "text-[11px]"} leading-none tabular-nums transition-colors duration-150 cursor-pointer ${
+            isSelected
+              ? "bg-primary text-primary-foreground font-semibold"
+              : "bg-primary/15 border border-primary/40 text-foreground font-semibold hover:bg-primary/25"
+          }`
+
+          if (postCount === 1) {
+            const singlePost = dayPosts![0]
+            return (
+              <a
+                key={day}
+                href={singlePost.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setSelectedDay(dateKey)}
+                title={`${formatDateKeyFull(dateKey)}${singlePost.timeLabel ? `, ${singlePost.timeLabel}` : ""} — otwórz post na Instagramie`}
+                aria-label={`${formatDateKeyFull(dateKey)}, otwórz post na Instagramie`}
+                className={cellClasses}
+              >
+                {day}
+              </a>
+            )
+          }
+
           return (
             <button
               key={day}
@@ -260,16 +279,20 @@ export function TeamPostsCalendar({
               onClick={() =>
                 setSelectedDay((prev) => (prev === dateKey ? null : dateKey))
               }
-              title={`${formatDateKeyFull(dateKey)} — ${formatPostCount(postCount)}`}
+              title={`${formatDateKeyFull(dateKey)} — ${formatPostCount(postCount)} (kliknij, aby wybrać post)`}
               aria-label={`${formatDateKeyFull(dateKey)}, ${formatPostCount(postCount)}`}
               aria-pressed={isSelected}
-              className={`relative ${cellHeightClass} rounded flex items-center justify-center text-[11px] leading-none tabular-nums transition-colors duration-150 cursor-pointer ${
-                isSelected
-                  ? "bg-primary text-primary-foreground font-semibold"
-                  : "bg-primary/15 border border-primary/40 text-foreground font-semibold hover:bg-primary/25"
-              }`}
+              className={cellClasses}
             >
               {day}
+              <span
+                aria-hidden="true"
+                className={`absolute top-0.5 right-1 text-[8px] leading-none font-bold ${
+                  isSelected ? "text-primary-foreground" : "text-primary"
+                }`}
+              >
+                {postCount}
+              </span>
             </button>
           )
         })}
@@ -371,7 +394,7 @@ export function TeamPostsCalendar({
     return (
       <div className="h-full flex flex-col overflow-hidden">
         {monthGrid}
-        <div className="mt-1.5 pt-1.5 border-t border-border/60 flex-1 min-h-0 flex flex-col">
+        <div className="mt-2.5 pt-2 border-t border-border/60 flex-1 min-h-0 flex flex-col">
           {postsList}
         </div>
       </div>

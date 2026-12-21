@@ -262,12 +262,12 @@ export function Leaderboard() {
 
   const getPodiumPlacement = (rank: number, total: number): string => {
     if (total === 3) {
-      if (rank === 1) return "order-1 md:order-2 md:min-h-[496px]"
-      if (rank === 2) return "order-2 md:order-1 md:min-h-[468px]"
-      return "order-3 md:order-3 md:min-h-[456px]"
+      if (rank === 1) return "order-1 md:order-2 md:h-[496px]"
+      if (rank === 2) return "order-2 md:order-1 md:h-[468px]"
+      return "order-3 md:order-3 md:h-[456px]"
     }
     if (total === 2) {
-      return rank === 1 ? "md:min-h-[472px]" : "md:min-h-[456px]"
+      return rank === 1 ? "md:h-[472px]" : "md:h-[456px]"
     }
     return ""
   }

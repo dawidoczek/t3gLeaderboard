@@ -321,73 +321,104 @@ export function PodiumCard({
   const secondaryMetrics = metrics.filter((m) => m.key !== primaryMetric.key)
   const PrimaryIcon = primaryMetric.Icon
 
+  const topRow = (
+    <div className="flex items-center justify-between gap-2 shrink-0">
+      <div className="flex items-center gap-2 min-w-0">
+        <span
+          className={`w-7 h-7 rounded-md inline-flex items-center justify-center font-mono text-sm font-bold tabular-nums shrink-0 ${style.badge}`}
+        >
+          {rank}
+        </span>
+        <span className={`text-xs font-medium truncate ${style.accentText}`}>
+          {style.placeLabel}
+        </span>
+        <RankChange rankChange={account.rankChange} isNew={account.isNew} />
+      </div>
+
+      <CardHeaderActions
+        teamName={account.team_name}
+        instagramUrl={instagramUrl}
+        postCount={posts.length}
+        showCalendar={showCalendar}
+        onToggleCalendar={() => setShowCalendar((prev) => !prev)}
+        compact
+      />
+    </div>
+  )
+
   return (
     <article
       className={`border rounded-lg overflow-hidden flex flex-col transition-colors duration-150 ${style.card} ${placementClass}`}
     >
       <div className={`h-1 w-full shrink-0 ${style.topBar}`} />
 
-      <div className="p-5 flex-1 flex flex-col justify-between">
-        <div>
-          {/* Top row: Rank, calendar toggle & Instagram link */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 min-w-0">
-              <span
-                className={`w-7 h-7 rounded-md inline-flex items-center justify-center font-mono text-sm font-bold tabular-nums shrink-0 ${style.badge}`}
-              >
-                {rank}
-              </span>
-              <span className={`text-xs font-medium truncate ${style.accentText}`}>
-                {style.placeLabel}
-              </span>
-              <RankChange rankChange={account.rankChange} isNew={account.isNew} />
+      <div className="p-5 flex-1 min-h-0 flex flex-col justify-between">
+        {showCalendar ? (
+          <div className="flex-1 min-h-0 flex flex-col">
+            {topRow}
+
+            {/* Compact team name right above the larger calendar */}
+            <div className="mt-3 flex items-center gap-2.5 shrink-0 min-w-0">
+              <TeamAvatar
+                src={account.local_profile_picture}
+                name={account.team_name}
+                className="w-9 h-9 rounded-md border border-border/80"
+              />
+              <div className="min-w-0">
+                <h2 className="text-sm sm:text-base font-semibold text-foreground leading-tight truncate">
+                  {account.team_name}
+                </h2>
+                {account.username && (
+                  <a
+                    href={instagramUrl ?? undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs text-muted-foreground hover:text-foreground block truncate transition-colors duration-150"
+                  >
+                    @{account.username}
+                  </a>
+                )}
+              </div>
             </div>
 
-            <CardHeaderActions
-              teamName={account.team_name}
-              instagramUrl={instagramUrl}
-              postCount={posts.length}
-              showCalendar={showCalendar}
-              onToggleCalendar={() => setShowCalendar((prev) => !prev)}
-              compact
-            />
-          </div>
-
-          {/* Team avatar & name */}
-          <div className="flex flex-col items-center text-center mt-4">
-            <TeamAvatar
-              src={account.local_profile_picture}
-              name={account.team_name}
-              className={style.avatar}
-            />
-            <h2 className="mt-3 text-base sm:text-lg font-semibold text-foreground leading-snug max-w-full truncate">
-              {account.team_name}
-            </h2>
-            {account.username && (
-              <a
-                href={instagramUrl ?? undefined}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-muted-foreground hover:text-foreground max-w-full truncate transition-colors duration-150"
-              >
-                @{account.username}
-              </a>
-            )}
-          </div>
-        </div>
-
-        {/* Fixed-height bounding box swapped between stats and mini calendar */}
-        <div className="mt-4 h-[212px] overflow-hidden">
-          {showCalendar ? (
-            <div className="h-full rounded-md bg-background/55 border border-border/80 p-2.5 overflow-hidden">
+            {/* Larger calendar filling the remaining podium bounding box */}
+            <div className="mt-3 h-[332px] md:h-auto md:flex-1 min-h-0 rounded-md bg-background/55 border border-border/80 p-3 overflow-hidden">
               <TeamPostsCalendar
                 posts={posts}
                 fallbackIso={account.updated_at}
                 variant="podium"
               />
             </div>
-          ) : (
-            <div className="h-full flex flex-col justify-between">
+          </div>
+        ) : (
+          <>
+            <div>
+              {topRow}
+
+              {/* Team avatar & name */}
+              <div className="flex flex-col items-center text-center mt-4">
+                <TeamAvatar
+                  src={account.local_profile_picture}
+                  name={account.team_name}
+                  className={style.avatar}
+                />
+                <h2 className="mt-3 text-base sm:text-lg font-semibold text-foreground leading-snug max-w-full truncate">
+                  {account.team_name}
+                </h2>
+                {account.username && (
+                  <a
+                    href={instagramUrl ?? undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-muted-foreground hover:text-foreground max-w-full truncate transition-colors duration-150"
+                  >
+                    @{account.username}
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-4 h-[212px] flex flex-col justify-between">
               {/* Highlighted sorted metric */}
               <div className="rounded-md bg-background/55 border border-border/80 px-3.5 py-2.5 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
@@ -433,8 +464,8 @@ export function PodiumCard({
                 })}
               </div>
             </div>
-          )}
-        </div>
+          </>
+        )}
       </div>
     </article>
   )
