@@ -13,7 +13,7 @@
         "weekly_posts": "0.44",
         "comments_to_likes_ratio": "13.333",
         "followers_to_follows_ratio": "1.79",
-        "updated_at": "2026-12-21T21:42:55.000000Z"
+        "updated_at": "2026-12-21T22:10:07.000000Z"
     },
     "POLIMED": {
         "followers_count": 77,
@@ -29,7 +29,7 @@
         "weekly_posts": "0.66",
         "comments_to_likes_ratio": "1.961",
         "followers_to_follows_ratio": "2.26",
-        "updated_at": "2026-12-21T21:46:07.000000Z"
+        "updated_at": "2026-12-21T22:08:32.000000Z"
     },
     "Platform Ten": {
         "followers_count": 111,
@@ -45,10 +45,10 @@
         "weekly_posts": "0.22",
         "comments_to_likes_ratio": "10.345",
         "followers_to_follows_ratio": "2.47",
-        "updated_at": "2026-12-21T21:45:01.000000Z"
+        "updated_at": "2026-12-21T22:06:51.000000Z"
     },
     "Projekt Agrest": {
-        "followers_count": 65,
+        "followers_count": 66,
         "follows_count": 23,
         "total_media_count": 2,
         "analyzed_posts": 2,
@@ -56,12 +56,12 @@
         "total_comments_analyzed": 6,
         "average_likes": "42.0",
         "average_comments": "3.0",
-        "engagement_rate": "156.923",
-        "avg_post_engagement_rate": "69.231",
+        "engagement_rate": "154.545",
+        "avg_post_engagement_rate": "68.182",
         "weekly_posts": "0.44",
         "comments_to_likes_ratio": "7.143",
-        "followers_to_follows_ratio": "2.83",
-        "updated_at": "2026-12-21T21:44:42.000000Z"
+        "followers_to_follows_ratio": "2.87",
+        "updated_at": "2026-12-21T22:05:59.000000Z"
     },
     "Believe": {
         "followers_count": 76,
@@ -77,23 +77,23 @@
         "weekly_posts": "0.88",
         "comments_to_likes_ratio": "1.974",
         "followers_to_follows_ratio": "7.60",
-        "updated_at": "2026-12-21T21:43:17.000000Z"
+        "updated_at": "2026-12-21T22:04:01.000000Z"
     },
     "Catnip Addict": {
         "followers_count": 118,
         "follows_count": 17,
-        "total_media_count": 0,
-        "analyzed_posts": 0,
-        "total_likes_analyzed": 0,
+        "total_media_count": 1,
+        "analyzed_posts": 1,
+        "total_likes_analyzed": 39,
         "total_comments_analyzed": 0,
-        "average_likes": "0.0",
+        "average_likes": "39.0",
         "average_comments": "0.0",
-        "engagement_rate": "0.000",
-        "avg_post_engagement_rate": "0.000",
-        "weekly_posts": "0.00",
+        "engagement_rate": "33.051",
+        "avg_post_engagement_rate": "33.051",
+        "weekly_posts": "0.22",
         "comments_to_likes_ratio": "0.000",
         "followers_to_follows_ratio": "6.94",
-        "updated_at": "2026-12-21T21:42:38.000000Z"
+        "updated_at": "2026-12-21T22:04:57.000000Z"
     },
     "Evil Babies": {
         "followers_count": 81,
@@ -109,23 +109,23 @@
         "weekly_posts": "0.66",
         "comments_to_likes_ratio": "11.111",
         "followers_to_follows_ratio": "1.59",
-        "updated_at": "2026-12-21T21:47:19.000000Z"
+        "updated_at": "2026-12-21T22:09:36.000000Z"
     },
     "5TRUMYK": {
         "followers_count": 66,
         "follows_count": 32,
         "total_media_count": 4,
         "analyzed_posts": 4,
-        "total_likes_analyzed": 92,
+        "total_likes_analyzed": 93,
         "total_comments_analyzed": 4,
-        "average_likes": "23.0",
+        "average_likes": "23.2",
         "average_comments": "1.0",
-        "engagement_rate": "157.576",
-        "avg_post_engagement_rate": "36.364",
+        "engagement_rate": "159.091",
+        "avg_post_engagement_rate": "36.742",
         "weekly_posts": "0.88",
-        "comments_to_likes_ratio": "4.348",
+        "comments_to_likes_ratio": "4.301",
         "followers_to_follows_ratio": "2.06",
-        "updated_at": "2026-12-21T21:41:42.000000Z"
+        "updated_at": "2026-12-21T22:07:53.000000Z"
     },
     "Last Minute": {
         "followers_count": 47,
@@ -141,7 +141,7 @@
         "weekly_posts": "0.44",
         "comments_to_likes_ratio": "0.000",
         "followers_to_follows_ratio": "2.14",
-        "updated_at": "2026-12-21T21:47:36.000000Z"
+        "updated_at": "2026-12-21T22:09:20.000000Z"
     },
     "Pawns of Destruction": {
         "followers_count": 21,
@@ -157,7 +157,7 @@
         "weekly_posts": "0.00",
         "comments_to_likes_ratio": "0.000",
         "followers_to_follows_ratio": "0.00",
-        "updated_at": "2026-12-21T21:46:32.000000Z"
+        "updated_at": "2026-12-21T22:05:39.000000Z"
     },
     "BonżUR": {
         "followers_count": 46,
@@ -173,87 +173,7 @@
         "weekly_posts": "0.44",
         "comments_to_likes_ratio": "10.526",
         "followers_to_follows_ratio": "1.64",
-        "updated_at": "2026-12-21T21:41:18.000000Z"
-    },
-    "CTRL Games": {
-        "followers_count": 47,
-        "follows_count": 15,
-        "total_media_count": 2,
-        "analyzed_posts": 2,
-        "total_likes_analyzed": 36,
-        "total_comments_analyzed": 1,
-        "average_likes": "18.0",
-        "average_comments": "0.5",
-        "engagement_rate": "82.979",
-        "avg_post_engagement_rate": "39.362",
-        "weekly_posts": "0.44",
-        "comments_to_likes_ratio": "2.778",
-        "followers_to_follows_ratio": "3.13",
-        "updated_at": "2026-12-21T21:40:56.000000Z"
-    },
-    "IHaNi": {
-        "followers_count": 32,
-        "follows_count": 37,
-        "total_media_count": 2,
-        "analyzed_posts": 2,
-        "total_likes_analyzed": 38,
-        "total_comments_analyzed": 9,
-        "average_likes": "19.0",
-        "average_comments": "4.5",
-        "engagement_rate": "203.125",
-        "avg_post_engagement_rate": "73.438",
-        "weekly_posts": "0.44",
-        "comments_to_likes_ratio": "23.684",
-        "followers_to_follows_ratio": "0.86",
-        "updated_at": "2026-12-21T21:41:59.000000Z"
-    },
-    "Studio Gier Słów": {
-        "followers_count": 21,
-        "follows_count": 0,
-        "total_media_count": 1,
-        "analyzed_posts": 1,
-        "total_likes_analyzed": 18,
-        "total_comments_analyzed": 2,
-        "average_likes": "18.0",
-        "average_comments": "2.0",
-        "engagement_rate": "114.286",
-        "avg_post_engagement_rate": "95.238",
-        "weekly_posts": "0.22",
-        "comments_to_likes_ratio": "11.111",
-        "followers_to_follows_ratio": "0.00",
-        "updated_at": "2026-12-21T21:42:20.000000Z"
-    },
-    "Crab": {
-        "followers_count": 63,
-        "follows_count": 21,
-        "total_media_count": 1,
-        "analyzed_posts": 1,
-        "total_likes_analyzed": 61,
-        "total_comments_analyzed": 4,
-        "average_likes": "61.0",
-        "average_comments": "4.0",
-        "engagement_rate": "115.873",
-        "avg_post_engagement_rate": "103.175",
-        "weekly_posts": "0.22",
-        "comments_to_likes_ratio": "6.557",
-        "followers_to_follows_ratio": "3.00",
-        "updated_at": "2026-12-21T21:43:32.000000Z"
-    },
-    "Team Roots": {
-        "followers_count": 25,
-        "follows_count": 10,
-        "total_media_count": 1,
-        "analyzed_posts": 1,
-        "total_likes_analyzed": 21,
-        "total_comments_analyzed": 2,
-        "average_likes": "21.0",
-        "average_comments": "2.0",
-        "engagement_rate": "108.000",
-        "avg_post_engagement_rate": "92.000",
-        "weekly_posts": "0.22",
-        "comments_to_likes_ratio": "9.524",
-        "followers_to_follows_ratio": "2.50",
-        "updated_at": "2026-12-21T21:43:54.000000Z"
+        "updated_at": "2026-12-21T22:04:22.000000Z"
     },
     "HeartBeat": {
         "followers_count": 32,
@@ -269,23 +189,119 @@
         "weekly_posts": "0.44",
         "comments_to_likes_ratio": "0.000",
         "followers_to_follows_ratio": "1.28",
-        "updated_at": "2026-12-21T21:44:19.000000Z"
+        "updated_at": "2026-12-21T22:04:41.000000Z"
     },
-    "Birds Squared": {
-        "followers_count": 48,
-        "follows_count": 23,
+    "Sweat Cave Studios": {
+        "followers_count": 47,
+        "follows_count": 53,
+        "total_media_count": 3,
+        "analyzed_posts": 3,
+        "total_likes_analyzed": 92,
+        "total_comments_analyzed": 5,
+        "average_likes": "30.7",
+        "average_comments": "1.7",
+        "engagement_rate": "227.660",
+        "avg_post_engagement_rate": "68.794",
+        "weekly_posts": "0.66",
+        "comments_to_likes_ratio": "5.435",
+        "followers_to_follows_ratio": "0.89",
+        "updated_at": "2026-12-21T22:05:14.000000Z"
+    },
+    "Studio Gier Słów": {
+        "followers_count": 21,
+        "follows_count": 0,
+        "total_media_count": 1,
+        "analyzed_posts": 1,
+        "total_likes_analyzed": 18,
+        "total_comments_analyzed": 2,
+        "average_likes": "18.0",
+        "average_comments": "2.0",
+        "engagement_rate": "114.286",
+        "avg_post_engagement_rate": "95.238",
+        "weekly_posts": "0.22",
+        "comments_to_likes_ratio": "11.111",
+        "followers_to_follows_ratio": "0.00",
+        "updated_at": "2026-12-21T22:06:25.000000Z"
+    },
+    "Lasagne Bytes": {
+        "followers_count": 26,
+        "follows_count": 16,
         "total_media_count": 2,
         "analyzed_posts": 2,
-        "total_likes_analyzed": 75,
-        "total_comments_analyzed": 7,
-        "average_likes": "37.5",
-        "average_comments": "3.5",
-        "engagement_rate": "200.000",
-        "avg_post_engagement_rate": "85.417",
+        "total_likes_analyzed": 22,
+        "total_comments_analyzed": 0,
+        "average_likes": "11.0",
+        "average_comments": "0.0",
+        "engagement_rate": "84.615",
+        "avg_post_engagement_rate": "42.308",
         "weekly_posts": "0.44",
-        "comments_to_likes_ratio": "9.333",
-        "followers_to_follows_ratio": "2.09",
-        "updated_at": "2026-12-21T21:45:23.000000Z"
+        "comments_to_likes_ratio": "0.000",
+        "followers_to_follows_ratio": "1.62",
+        "updated_at": "2026-12-21T22:07:15.000000Z"
+    },
+    "IHaNi": {
+        "followers_count": 32,
+        "follows_count": 37,
+        "total_media_count": 2,
+        "analyzed_posts": 2,
+        "total_likes_analyzed": 38,
+        "total_comments_analyzed": 9,
+        "average_likes": "19.0",
+        "average_comments": "4.5",
+        "engagement_rate": "203.125",
+        "avg_post_engagement_rate": "73.438",
+        "weekly_posts": "0.44",
+        "comments_to_likes_ratio": "23.684",
+        "followers_to_follows_ratio": "0.86",
+        "updated_at": "2026-12-21T22:07:32.000000Z"
+    },
+    "Crab": {
+        "followers_count": 63,
+        "follows_count": 21,
+        "total_media_count": 1,
+        "analyzed_posts": 1,
+        "total_likes_analyzed": 61,
+        "total_comments_analyzed": 4,
+        "average_likes": "61.0",
+        "average_comments": "4.0",
+        "engagement_rate": "115.873",
+        "avg_post_engagement_rate": "103.175",
+        "weekly_posts": "0.22",
+        "comments_to_likes_ratio": "6.557",
+        "followers_to_follows_ratio": "3.00",
+        "updated_at": "2026-12-21T22:08:13.000000Z"
+    },
+    "Team Roots": {
+        "followers_count": 25,
+        "follows_count": 11,
+        "total_media_count": 1,
+        "analyzed_posts": 1,
+        "total_likes_analyzed": 21,
+        "total_comments_analyzed": 2,
+        "average_likes": "21.0",
+        "average_comments": "2.0",
+        "engagement_rate": "108.000",
+        "avg_post_engagement_rate": "92.000",
+        "weekly_posts": "0.22",
+        "comments_to_likes_ratio": "9.524",
+        "followers_to_follows_ratio": "2.27",
+        "updated_at": "2026-12-21T22:08:58.000000Z"
+    },
+    "CTRL Games": {
+        "followers_count": 47,
+        "follows_count": 15,
+        "total_media_count": 2,
+        "analyzed_posts": 2,
+        "total_likes_analyzed": 36,
+        "total_comments_analyzed": 1,
+        "average_likes": "18.0",
+        "average_comments": "0.5",
+        "engagement_rate": "82.979",
+        "avg_post_engagement_rate": "39.362",
+        "weekly_posts": "0.44",
+        "comments_to_likes_ratio": "2.778",
+        "followers_to_follows_ratio": "3.13",
+        "updated_at": "2026-12-21T22:09:51.000000Z"
     },
     "Skład Awaryjny": {
         "followers_count": 34,
@@ -301,38 +317,22 @@
         "weekly_posts": "0.22",
         "comments_to_likes_ratio": "3.448",
         "followers_to_follows_ratio": "1.10",
-        "updated_at": "2026-12-21T21:45:42.000000Z"
+        "updated_at": "2026-12-21T22:10:29.000000Z"
     },
-    "Sweat Cave Studios": {
-        "followers_count": 47,
-        "follows_count": 53,
+    "Birds Squared": {
+        "followers_count": 48,
+        "follows_count": 23,
         "total_media_count": 2,
         "analyzed_posts": 2,
-        "total_likes_analyzed": 48,
-        "total_comments_analyzed": 1,
-        "average_likes": "24.0",
-        "average_comments": "0.5",
-        "engagement_rate": "108.511",
-        "avg_post_engagement_rate": "52.128",
+        "total_likes_analyzed": 75,
+        "total_comments_analyzed": 7,
+        "average_likes": "37.5",
+        "average_comments": "3.5",
+        "engagement_rate": "200.000",
+        "avg_post_engagement_rate": "85.417",
         "weekly_posts": "0.44",
-        "comments_to_likes_ratio": "2.083",
-        "followers_to_follows_ratio": "0.89",
-        "updated_at": "2026-12-21T21:46:58.000000Z"
-    },
-    "Lasagne Bytes": {
-        "followers_count": 25,
-        "follows_count": 16,
-        "total_media_count": 2,
-        "analyzed_posts": 2,
-        "total_likes_analyzed": 22,
-        "total_comments_analyzed": 0,
-        "average_likes": "11.0",
-        "average_comments": "0.0",
-        "engagement_rate": "88.000",
-        "avg_post_engagement_rate": "44.000",
-        "weekly_posts": "0.44",
-        "comments_to_likes_ratio": "0.000",
-        "followers_to_follows_ratio": "1.56",
-        "updated_at": "2026-12-21T21:47:58.000000Z"
+        "comments_to_likes_ratio": "9.333",
+        "followers_to_follows_ratio": "2.09",
+        "updated_at": "2026-12-21T22:10:47.000000Z"
     }
 }

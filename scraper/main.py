@@ -40,6 +40,8 @@ instagram_handles = {
     "CTRL Games": "ctrl_games",
 }
 
+TRACKED_USERNAMES = {handle.lower() for handle in instagram_handles.values() if handle}
+
 
 def losowy_czas(min_ms: int, max_ms: int) -> int:
     """Zwraca losowy czas w milisekundach do użycia w wait_for_timeout."""
@@ -140,6 +142,22 @@ def pobierz_avatar(context, username: str, pic_url: str | None) -> str | None:
     return f"/avatars/{avatar_filename}" if os.path.exists(avatar_path) else None
 
 
+def _czy_dozwolony_post(
+    owner_username: str,
+    has_coauthors: bool,
+    profile_username: str,
+) -> tuple[bool, bool]:
+    """Zwraca (czy_zaliczac, czy_collab): zalicza własne posty i collaby, których ownerem jest zespół z listy."""
+    owner_norm = (owner_username or "").lower()
+    profile_norm = profile_username.lower()
+    is_collab = has_coauthors or (bool(owner_norm) and owner_norm != profile_norm)
+    if not is_collab:
+        return True, False
+    # Collab zliczamy tylko wtedy, gdy głównym autorem (owner) jest jeden ze śledzonych zespołów
+    effective_owner = owner_norm or (profile_norm if not has_coauthors else "")
+    return effective_owner in TRACKED_USERNAMES, True
+
+
 def _czy_scrollowac_dalej(batch_history: list[dict], cutoff_ts: int) -> bool:
     """Scrolluje dalej tylko wtedy, gdy ostatnia paczka zawiera posty >= cutoff_ts i nie doszła jeszcze do starszych nieprzypiętych postów."""
     if not batch_history:
@@ -206,8 +224,11 @@ def _awaryjny_odczyt_postow(page, username: str, cutoff_ts: int, max_posts: int 
             continue
         seen_hrefs.add(href)
 
-        if not href.lower().startswith(f"/{username.lower()}/"):
+        href_parts = [part for part in href.strip("/").split("/") if part]
+        href_owner = href_parts[0].lower() if href_parts and href_parts[0] not in {"p", "reel"} else username.lower()
+        if href_owner not in TRACKED_USERNAMES:
             continue
+        is_collab_href = href_owner != username.lower()
 
         post.scroll_into_view_if_needed()
         post.hover()
@@ -246,6 +267,8 @@ def _awaryjny_odczyt_postow(page, username: str, cutoff_ts: int, max_posts: int 
                     "likes": likes,
                     "comments": comments,
                     "pinned": is_pinned,
+                    "is_collab": is_collab_href,
+                    "collab_allowed": True,
                 })
             elif not is_pinned:
                 break
@@ -329,10 +352,13 @@ def zbadaj_profil(
                         taken_at = node.get("taken_at")
                         likes = node.get("like_count")
                         comments = node.get("comment_count")
-                        owner_username = ((node.get("user") or {}).get("username") or "").lower()
+                        owner_obj = node.get("user") or node.get("owner") or {}
+                        owner_username = (owner_obj.get("username") or "").lower()
                         coauthors = node.get("coauthor_producers") or []
-                        is_collab = bool(coauthors) or (
-                            bool(owner_username) and owner_username != username.lower()
+                        collab_allowed, is_collab = _czy_dozwolony_post(
+                            owner_username=owner_username,
+                            has_coauthors=bool(coauthors),
+                            profile_username=username,
                         )
                         is_reel = node.get("product_type") == "clips" or node.get("media_type") == 2
                         post_url = f"https://www.instagram.com/{'reel' if is_reel else 'p'}/{code}/"
@@ -344,6 +370,7 @@ def zbadaj_profil(
                             "comments": max(0, int(comments)) if comments is not None else 0,
                             "pinned": bool(node.get("timeline_pinned_user_ids")),
                             "is_collab": is_collab,
+                            "collab_allowed": collab_allowed,
                         }
                         posts_by_code[code] = post_obj
                         batch_posts.append(post_obj)
@@ -422,7 +449,7 @@ def zbadaj_profil(
                         post for post in posts_by_code.values()
                         if post["taken_at"] is not None
                         and post["taken_at"] >= cutoff_ts
-                        and not post.get("is_collab")
+                        and post.get("collab_allowed", True)
                     ]
                 else:
                     print(
@@ -438,7 +465,7 @@ def zbadaj_profil(
             laczne_komentarze = sum(p["comments"] for p in recent_posts)
 
             print(
-                f"[{time.ctime()}]🗓️ Własne posty (bez collabów) od {POSTS_SINCE.strftime('%Y-%m-%d')} dla @{username}: "
+                f"[{time.ctime()}]🗓️ Posty (własne + collaby zespołów) od {POSTS_SINCE.strftime('%Y-%m-%d')} dla @{username}: "
                 f"{zbadane_posty} (lajki={laczne_lajki}, komentarze={laczne_komentarze})"
             )
 
@@ -482,6 +509,7 @@ def zbadaj_profil(
                     ),
                     "likes": post["likes"],
                     "comments": post["comments"],
+                    "is_collab": bool(post.get("is_collab")),
                 }
                 for post in sorted(recent_posts, key=lambda x: x["taken_at"] or 0, reverse=True)
             ]

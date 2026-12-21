@@ -20,6 +20,7 @@ export interface InstagramPost {
   posted_at: string
   likes: number
   comments: number
+  is_collab?: boolean
 }
 
 export interface InstagramAccount extends InstagramSnapshot {

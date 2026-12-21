@@ -1,9 +1,7 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { ReactNode, useMemo, useState } from "react"
 import {
-  Calendar,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
@@ -14,9 +12,9 @@ import { InstagramPost } from "@/lib/instagram-data"
 
 interface TeamPostsCalendarProps {
   posts: InstagramPost[]
-  teamName: string
   fallbackIso?: string
-  compact?: boolean
+  variant: "podium" | "row"
+  headerAction?: ReactNode
 }
 
 const WEEKDAYS = ["Pn", "Wt", "Śr", "Cz", "Pt", "Sb", "Nd"]
@@ -33,6 +31,20 @@ const MONTHS_PL = [
   "Październik",
   "Listopad",
   "Grudzień",
+]
+const MONTHS_SHORT_PL = [
+  "Sty",
+  "Lut",
+  "Mar",
+  "Kwi",
+  "Maj",
+  "Cze",
+  "Lip",
+  "Sie",
+  "Wrz",
+  "Paź",
+  "Lis",
+  "Gru",
 ]
 
 const WARSAW_DATE_FMT = new Intl.DateTimeFormat("en-CA", {
@@ -61,16 +73,16 @@ function formatWarsawTime(iso: string): string {
   return WARSAW_TIME_FMT.format(date)
 }
 
-function formatDateKeyFull(dateKey: string): string {
-  const [year, month, day] = dateKey.split("-")
-  if (!year || !month || !day) return dateKey
-  return `${day}.${month}.${year}`
-}
-
 function formatDateKeyShort(dateKey: string): string {
   const [, month, day] = dateKey.split("-")
   if (!month || !day) return dateKey
   return `${day}.${month}`
+}
+
+function formatDateKeyFull(dateKey: string): string {
+  const [year, month, day] = dateKey.split("-")
+  if (!year || !month || !day) return dateKey
+  return `${day}.${month}.${year}`
 }
 
 function formatPostCount(count: number): string {
@@ -97,9 +109,9 @@ function getInitialYearMonth(
 
 export function TeamPostsCalendar({
   posts,
-  teamName,
   fallbackIso,
-  compact = false,
+  variant,
+  headerAction,
 }: TeamPostsCalendarProps) {
   const normalizedPosts = useMemo(() => {
     return posts
@@ -136,7 +148,6 @@ export function TeamPostsCalendar({
     [latestPost, fallbackIso]
   )
 
-  const [isOpen, setIsOpen] = useState(false)
   const [viewYM, setViewYM] = useState(initialYM)
   const [selectedDay, setSelectedDay] = useState<string | null>(null)
 
@@ -151,6 +162,7 @@ export function TeamPostsCalendar({
   const daysInMonth = new Date(viewYM.year, viewYM.month + 1, 0).getDate()
   const firstDayOfWeek = new Date(viewYM.year, viewYM.month, 1).getDay()
   const startOffset = firstDayOfWeek === 0 ? 6 : firstDayOfWeek - 1
+  const rowCount = Math.ceil((startOffset + daysInMonth) / 7)
 
   const goPrevMonth = () => {
     setSelectedDay(null)
@@ -179,219 +191,201 @@ export function TeamPostsCalendar({
     }
   }
 
-  return (
-    <div className="mt-3.5 pt-3 border-t border-border/70">
-      <button
-        type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
-        aria-expanded={isOpen}
-        aria-label={`Kalendarz postów zespołu ${teamName}`}
-        className="w-full flex items-center justify-between gap-2 text-xs text-muted-foreground hover:text-foreground transition-colors duration-150 cursor-pointer"
-      >
-        <span className="flex items-center gap-1.5 min-w-0">
-          <Calendar className="w-3.5 h-3.5 shrink-0" />
-          <span className="font-medium truncate">Kalendarz postów</span>
-        </span>
+  const isPodium = variant === "podium"
+  const cellHeightClass = rowCount >= 6 ? "h-[17px]" : "h-[19px]"
 
-        <span className="flex items-center gap-2 shrink-0 tabular-nums">
-          {latestPost ? (
-            <span className="text-muted-foreground">
-              {formatPostCount(normalizedPosts.length)}
-              {!compact && ` · ost. ${formatDateKeyShort(latestPost.dateKey)}`}
-            </span>
-          ) : (
-            <span className="text-muted-foreground/70">Brak</span>
+  const monthGrid = (
+    <div className="shrink-0">
+      <div className="flex items-center justify-between gap-1 mb-1">
+        <button
+          type="button"
+          onClick={goPrevMonth}
+          aria-label="Poprzedni miesiąc"
+          className="p-0.5 rounded hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors duration-150 cursor-pointer"
+        >
+          <ChevronLeft className="w-3.5 h-3.5" />
+        </button>
+        <span className="text-[11px] font-medium text-foreground truncate">
+          {(isPodium ? MONTHS_SHORT_PL : MONTHS_PL)[viewYM.month]} {viewYM.year}
+        </span>
+        <button
+          type="button"
+          onClick={goNextMonth}
+          aria-label="Następny miesiąc"
+          className="p-0.5 rounded hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors duration-150 cursor-pointer"
+        >
+          <ChevronRight className="w-3.5 h-3.5" />
+        </button>
+      </div>
+
+      <div className="grid grid-cols-7 gap-0.5 mb-0.5 text-center">
+        {WEEKDAYS.map((day) => (
+          <div key={day} className="text-[10px] leading-3 text-muted-foreground">
+            {day}
+          </div>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-7 gap-0.5">
+        {Array.from({ length: startOffset }).map((_, idx) => (
+          <div key={`empty-${idx}`} className={cellHeightClass} />
+        ))}
+
+        {Array.from({ length: daysInMonth }).map((_, idx) => {
+          const day = idx + 1
+          const dateKey = `${viewYM.year}-${String(viewYM.month + 1).padStart(
+            2,
+            "0"
+          )}-${String(day).padStart(2, "0")}`
+          const dayPosts = postsByDay.get(dateKey)
+          const hasPosts = Boolean(dayPosts && dayPosts.length > 0)
+          const isSelected = selectedDay === dateKey
+
+          if (!hasPosts) {
+            return (
+              <div
+                key={day}
+                className={`${cellHeightClass} rounded flex items-center justify-center text-[11px] leading-none tabular-nums text-muted-foreground/40 select-none`}
+              >
+                {day}
+              </div>
+            )
+          }
+
+          const postCount = dayPosts!.length
+          return (
+            <button
+              key={day}
+              type="button"
+              onClick={() =>
+                setSelectedDay((prev) => (prev === dateKey ? null : dateKey))
+              }
+              title={`${formatDateKeyFull(dateKey)} — ${formatPostCount(postCount)}`}
+              aria-label={`${formatDateKeyFull(dateKey)}, ${formatPostCount(postCount)}`}
+              aria-pressed={isSelected}
+              className={`relative ${cellHeightClass} rounded flex items-center justify-center text-[11px] leading-none tabular-nums transition-colors duration-150 cursor-pointer ${
+                isSelected
+                  ? "bg-primary text-primary-foreground font-semibold"
+                  : "bg-primary/15 border border-primary/40 text-foreground font-semibold hover:bg-primary/25"
+              }`}
+            >
+              {day}
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+
+  const postsList = (
+    <div className="flex-1 min-w-0 min-h-0 flex flex-col">
+      <div className="flex items-center justify-between gap-2 mb-1.5 shrink-0">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="text-[11px] font-medium text-muted-foreground truncate">
+            {selectedDay
+              ? formatDateKeyFull(selectedDay)
+              : `${isPodium ? "Posty" : "Posty w miesiącu"} (${monthPosts.length})`}
+          </span>
+          {selectedDay && (
+            <button
+              type="button"
+              onClick={() => setSelectedDay(null)}
+              className="text-[11px] text-primary hover:underline shrink-0 cursor-pointer"
+            >
+              Wszystkie
+            </button>
           )}
-          <ChevronDown
-            className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 ${
-              isOpen ? "rotate-180" : ""
-            }`}
-          />
-        </span>
-      </button>
+        </div>
+        {headerAction}
+      </div>
 
-      {isOpen && (
-        <div className="mt-3 rounded-md border border-border/80 bg-background/55 p-3">
-          <div
-            className={
-              compact
-                ? "flex flex-col gap-3"
-                : "grid grid-cols-1 md:grid-cols-[232px_1fr] gap-4 items-start"
-            }
-          >
-            {/* Mini month grid */}
-            <div>
-              <div className="flex items-center justify-between mb-2">
+      {visiblePosts.length === 0 ? (
+        <div className="flex-1 min-h-0 flex items-center justify-center rounded border border-border/60 bg-background/40 px-2.5 py-2 text-center text-xs text-muted-foreground">
+          {normalizedPosts.length === 0 ? (
+            <p>Brak zaliczonych postów od 20.11.2026.</p>
+          ) : (
+            <div className="flex flex-col items-center gap-1">
+              <p>Brak postów w tym miesiącu.</p>
+              {latestPost && (
                 <button
                   type="button"
-                  onClick={goPrevMonth}
-                  aria-label="Poprzedni miesiąc"
-                  className="p-1 rounded hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors duration-150 cursor-pointer"
+                  onClick={jumpToLatest}
+                  className="text-primary hover:underline cursor-pointer"
                 >
-                  <ChevronLeft className="w-3.5 h-3.5" />
+                  Ostatni: {formatDateKeyFull(latestPost.dateKey)}
                 </button>
-                <span className="text-xs font-medium text-foreground">
-                  {MONTHS_PL[viewYM.month]} {viewYM.year}
-                </span>
-                <button
-                  type="button"
-                  onClick={goNextMonth}
-                  aria-label="Następny miesiąc"
-                  className="p-1 rounded hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors duration-150 cursor-pointer"
-                >
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-
-              <div className="grid grid-cols-7 gap-1 mb-1 text-center">
-                {WEEKDAYS.map((day) => (
-                  <div key={day} className="text-[11px] text-muted-foreground py-0.5">
-                    {day}
-                  </div>
-                ))}
-              </div>
-
-              <div className="grid grid-cols-7 gap-1">
-                {Array.from({ length: startOffset }).map((_, idx) => (
-                  <div key={`empty-${idx}`} className="h-7" />
-                ))}
-
-                {Array.from({ length: daysInMonth }).map((_, idx) => {
-                  const day = idx + 1
-                  const dateKey = `${viewYM.year}-${String(viewYM.month + 1).padStart(
-                    2,
-                    "0"
-                  )}-${String(day).padStart(2, "0")}`
-                  const dayPosts = postsByDay.get(dateKey)
-                  const hasPosts = Boolean(dayPosts && dayPosts.length > 0)
-                  const isSelected = selectedDay === dateKey
-
-                  if (!hasPosts) {
-                    return (
-                      <div
-                        key={day}
-                        className="h-7 rounded flex items-center justify-center text-xs tabular-nums text-muted-foreground/45 select-none"
-                      >
-                        {day}
-                      </div>
-                    )
-                  }
-
-                  const postCount = dayPosts!.length
-                  return (
-                    <button
-                      key={day}
-                      type="button"
-                      onClick={() =>
-                        setSelectedDay((prev) => (prev === dateKey ? null : dateKey))
-                      }
-                      title={`${formatDateKeyFull(dateKey)} — ${formatPostCount(postCount)}`}
-                      aria-label={`${formatDateKeyFull(dateKey)}, ${formatPostCount(postCount)}`}
-                      aria-pressed={isSelected}
-                      className={`relative h-7 rounded flex items-center justify-center text-xs tabular-nums transition-colors duration-150 cursor-pointer ${
-                        isSelected
-                          ? "bg-primary text-primary-foreground font-semibold"
-                          : "bg-primary/15 border border-primary/40 text-foreground font-semibold hover:bg-primary/25"
-                      }`}
-                    >
-                      {day}
-                      <span
-                        aria-hidden="true"
-                        className={`absolute bottom-0.5 w-1 h-1 rounded-full ${
-                          isSelected ? "bg-primary-foreground" : "bg-primary"
-                        }`}
-                      />
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-
-            {/* Posts list */}
-            <div className="min-w-0">
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-xs font-medium text-muted-foreground truncate">
-                  {selectedDay
-                    ? `Posty: ${formatDateKeyFull(selectedDay)}`
-                    : `Posty w miesiącu (${monthPosts.length})`}
-                </span>
-                {selectedDay && (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedDay(null)}
-                    className="text-xs text-primary hover:underline shrink-0 cursor-pointer"
-                  >
-                    Cały miesiąc
-                  </button>
-                )}
-              </div>
-
-              {visiblePosts.length === 0 ? (
-                <div className="rounded-md border border-border/70 bg-card/60 px-3 py-3 text-xs text-muted-foreground">
-                  {normalizedPosts.length === 0 ? (
-                    <p>Brak własnych postów od 20.11.2026.</p>
-                  ) : (
-                    <div className="flex flex-col gap-1.5 items-start">
-                      <p>Brak postów w tym miesiącu.</p>
-                      {latestPost && (
-                        <button
-                          type="button"
-                          onClick={jumpToLatest}
-                          className="text-primary hover:underline cursor-pointer"
-                        >
-                          Przejdź do ostatniego posta ({formatDateKeyFull(latestPost.dateKey)})
-                        </button>
-                      )}
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <ul className="flex flex-col gap-1.5 max-h-48 overflow-y-auto pr-0.5">
-                  {visiblePosts.map((post) => (
-                    <li key={post.code}>
-                      <a
-                        href={post.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-md border border-border/70 bg-card hover:border-primary/45 hover:bg-secondary/60 transition-colors duration-150"
-                      >
-                        <div
-                          className="min-w-0 flex items-center gap-1.5"
-                          title={`${formatDateKeyFull(post.dateKey)}${post.timeLabel ? `, ${post.timeLabel}` : ""}`}
-                        >
-                          <span className="text-xs font-medium text-foreground tabular-nums truncate">
-                            {compact
-                              ? formatDateKeyShort(post.dateKey)
-                              : formatDateKeyFull(post.dateKey)}
-                            {post.timeLabel ? `, ${post.timeLabel}` : ""}
-                          </span>
-                          {post.isReel && (
-                            <span className="text-[11px] text-muted-foreground shrink-0">
-                              Reel
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="flex items-center gap-2.5 shrink-0 text-xs text-muted-foreground tabular-nums">
-                          <span className="inline-flex items-center gap-1" title="Polubienia">
-                            <Heart className="w-3 h-3 shrink-0" />
-                            {post.likes}
-                          </span>
-                          <span className="inline-flex items-center gap-1" title="Komentarze">
-                            <MessageCircle className="w-3 h-3 shrink-0" />
-                            {post.comments}
-                          </span>
-                          <ExternalLink className="w-3.5 h-3.5 text-foreground/70 shrink-0" />
-                        </div>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
               )}
             </div>
-          </div>
+          )}
         </div>
+      ) : (
+        <ul className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-1 pr-0.5">
+          {visiblePosts.map((post) => (
+            <li key={post.code}>
+              <a
+                href={post.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`${formatDateKeyFull(post.dateKey)}${post.timeLabel ? `, ${post.timeLabel}` : ""}`}
+                className="flex items-center justify-between gap-2 px-2 py-1 rounded border border-border/70 bg-background/55 hover:border-primary/45 hover:bg-secondary/60 transition-colors duration-150"
+              >
+                <div className="min-w-0 flex items-center gap-1.5">
+                  <span className="text-[11px] font-medium text-foreground tabular-nums truncate">
+                    {isPodium
+                      ? formatDateKeyShort(post.dateKey)
+                      : formatDateKeyFull(post.dateKey)}
+                    {post.timeLabel ? `, ${post.timeLabel}` : ""}
+                  </span>
+                  {post.is_collab && (
+                    <span className="text-[10px] font-medium text-primary shrink-0">
+                      Collab
+                    </span>
+                  )}
+                  {post.isReel && (
+                    <span className="text-[10px] text-muted-foreground shrink-0">
+                      Reel
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0 text-[11px] text-muted-foreground tabular-nums">
+                  <span className="inline-flex items-center gap-0.5" title="Polubienia">
+                    <Heart className="w-3 h-3 shrink-0" />
+                    {post.likes}
+                  </span>
+                  <span className="inline-flex items-center gap-0.5" title="Komentarze">
+                    <MessageCircle className="w-3 h-3 shrink-0" />
+                    {post.comments}
+                  </span>
+                  <ExternalLink className="w-3 h-3 text-foreground/70 shrink-0" />
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
       )}
+    </div>
+  )
+
+  if (isPodium) {
+    return (
+      <div className="h-full flex flex-col overflow-hidden">
+        {monthGrid}
+        <div className="mt-1.5 pt-1.5 border-t border-border/60 flex-1 min-h-0 flex flex-col">
+          {postsList}
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="h-full flex flex-col sm:grid sm:grid-cols-[204px_1fr] gap-3 sm:gap-4 min-h-0 overflow-hidden">
+      <div className="sm:border-l sm:border-border/60 sm:pl-4 flex flex-col justify-center shrink-0">
+        {monthGrid}
+      </div>
+      <div className="flex-1 min-h-0 sm:border-l sm:border-border/60 sm:pl-4 flex flex-col">
+        {postsList}
+      </div>
     </div>
   )
 }
