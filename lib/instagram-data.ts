@@ -14,6 +14,14 @@ export interface InstagramSnapshot {
   updated_at: string
 }
 
+export interface InstagramPost {
+  code: string
+  url: string
+  posted_at: string
+  likes: number
+  comments: number
+}
+
 export interface InstagramAccount extends InstagramSnapshot {
   team_name: string
   id: string | null
@@ -23,6 +31,7 @@ export interface InstagramAccount extends InstagramSnapshot {
   website: string | null
   profile_picture_url: string | null
   local_profile_picture?: string
+  posts?: InstagramPost[]
   updates?: InstagramSnapshot[]
 }
 

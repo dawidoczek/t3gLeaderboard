@@ -17,7 +17,7 @@ AVATARS_DIR = os.path.join(BASE_DIR, "avatars")
 POSTS_SINCE = datetime(2026, 11, 20, 0, 0, 0, tzinfo=timezone(timedelta(hours=1)))
 
 instagram_handles = {
-    "Platform Ten": "platform_ten_",
+    "Platform Ten": "platformten.games",
     "Believe": "we.believestudio",
     "Koło Naukowe NaN++": "nanplusplus",
     "Projekt Agrest": "projektagrest",
@@ -28,6 +28,16 @@ instagram_handles = {
     "Last Minute": "lastminutegamestudio",
     "Pawns of Destruction": "pawnsofdestruction",
     "BonżUR": "bonzur_cyberiada",
+    "Team Roots": "rootsindiedev",
+    "Lasagne Bytes": "lasagnebytes",
+    "Studio Gier Słów": "studiogierslow",
+    "Skład Awaryjny": "sklad.awaryjny",
+    "Birds Squared": "birds_squared",
+    "IHaNi": "ihani_games",
+    "Sweat Cave Studios": "sweatcavestudios",
+    "Crab": "crabs_the_studio",
+    "HeartBeat": "heartbeat.gameteam",
+    "CTRL Games": "ctrl_games",
 }
 
 
@@ -55,31 +65,54 @@ def wyciagnij_liczbe(tekst: str) -> int:
         return 0
 
 
-def zapisz_do_json(dane: dict, nazwa_konta: str, folder: str = UPDATES_DIR):
-    """Zapisuje dane do najnowszego pliku updateX.json lub tworzy kolejny numer."""
+def wyznacz_plik_sesji(folder: str = UPDATES_DIR) -> str:
+    """Wyznacza ścieżkę nowego pliku updateX.json dla całej sesji skanowania."""
+    os.makedirs(folder, exist_ok=True)
+    pliki = [f for f in os.listdir(folder) if re.match(r"update\d+\.json$", f)]
+    nastepny_numer = max([int(re.search(r"(\d+)", f).group()) for f in pliki], default=0) + 1
+    return os.path.join(folder, f"update{nastepny_numer}.json")
+
+
+def zapisz_do_json(
+    dane: dict,
+    nazwa_konta: str,
+    folder: str = UPDATES_DIR,
+    sciezka_docelowa: str | None = None,
+):
+    """Zapisuje dane do wskazanego pliku sesji lub najnowszego updateX.json."""
     os.makedirs(folder, exist_ok=True)
 
-    pliki = [f for f in os.listdir(folder) if re.match(r"update\d+\.json$", f)]
-    if not pliki:
-        nastepny_numer = 1
-    else:
-        numery = [int(re.search(r"(\d+)", f).group()) for f in pliki]
-        nastepny_numer = max(numery)
-
-    sciezka_pliku = os.path.join(folder, f"update{nastepny_numer}.json")
-
-    zawartosc = {}
-    if os.path.exists(sciezka_pliku):
-        try:
-            with open(sciezka_pliku, "r", encoding="utf-8") as f:
-                zawartosc = json.load(f)
-        except json.JSONDecodeError:
-            zawartosc = {}
-
-    if nazwa_konta in zawartosc:
-        nastepny_numer += 1
-        sciezka_pliku = os.path.join(folder, f"update{nastepny_numer}.json")
+    if sciezka_docelowa:
+        sciezka_pliku = sciezka_docelowa
         zawartosc = {}
+        if os.path.exists(sciezka_pliku):
+            try:
+                with open(sciezka_pliku, "r", encoding="utf-8") as f:
+                    zawartosc = json.load(f)
+            except json.JSONDecodeError:
+                zawartosc = {}
+    else:
+        pliki = [f for f in os.listdir(folder) if re.match(r"update\d+\.json$", f)]
+        if not pliki:
+            nastepny_numer = 1
+        else:
+            numery = [int(re.search(r"(\d+)", f).group()) for f in pliki]
+            nastepny_numer = max(numery)
+
+        sciezka_pliku = os.path.join(folder, f"update{nastepny_numer}.json")
+
+        zawartosc = {}
+        if os.path.exists(sciezka_pliku):
+            try:
+                with open(sciezka_pliku, "r", encoding="utf-8") as f:
+                    zawartosc = json.load(f)
+            except json.JSONDecodeError:
+                zawartosc = {}
+
+        if nazwa_konta in zawartosc:
+            nastepny_numer += 1
+            sciezka_pliku = os.path.join(folder, f"update{nastepny_numer}.json")
+            zawartosc = {}
 
     zawartosc[nazwa_konta] = dane
 
@@ -204,8 +237,11 @@ def _awaryjny_odczyt_postow(page, username: str, cutoff_ts: int, max_posts: int 
 
         if taken_at is not None:
             if taken_at >= cutoff_ts:
+                match_code = re.search(r"/(?:p|reel)/([^/]+)", href)
+                code_val = match_code.group(1) if match_code else href
                 zebrane.append({
-                    "code": href,
+                    "code": code_val,
+                    "url": f"https://www.instagram.com{href}",
                     "taken_at": taken_at,
                     "likes": likes,
                     "comments": comments,
@@ -233,7 +269,11 @@ def _uruchom_przegladarke(p, proby: int = 3):
     raise ostatni_blad
 
 
-def zbadaj_profil(username: str, nazwa_konta: str):
+def zbadaj_profil(
+    username: str,
+    nazwa_konta: str,
+    sciezka_docelowa: str | None = None,
+):
     """Pobiera statystyki profilu oraz analizuje posty od daty POSTS_SINCE."""
     print(f"[{time.ctime()}]⚡️ Badam profil: @{username} ({nazwa_konta})...")
     cutoff_ts = int(POSTS_SINCE.timestamp())
@@ -294,8 +334,11 @@ def zbadaj_profil(username: str, nazwa_konta: str):
                         is_collab = bool(coauthors) or (
                             bool(owner_username) and owner_username != username.lower()
                         )
+                        is_reel = node.get("product_type") == "clips" or node.get("media_type") == 2
+                        post_url = f"https://www.instagram.com/{'reel' if is_reel else 'p'}/{code}/"
                         post_obj = {
                             "code": code,
+                            "url": post_url,
                             "taken_at": int(taken_at) if taken_at is not None else None,
                             "likes": max(0, int(likes)) if likes is not None else 0,
                             "comments": max(0, int(comments)) if comments is not None else 0,
@@ -430,6 +473,19 @@ def zbadaj_profil(username: str, nazwa_konta: str):
             weekly_posts = zbadane_posty / (days_since_cutoff / 7.0)
             aktualny_czas = now_utc.strftime("%Y-%m-%dT%H:%M:%S.000000Z")
 
+            posts_list = [
+                {
+                    "code": post["code"],
+                    "url": post.get("url") or f"https://www.instagram.com/p/{post['code']}/",
+                    "posted_at": datetime.fromtimestamp(post["taken_at"], timezone.utc).strftime(
+                        "%Y-%m-%dT%H:%M:%SZ"
+                    ),
+                    "likes": post["likes"],
+                    "comments": post["comments"],
+                }
+                for post in sorted(recent_posts, key=lambda x: x["taken_at"] or 0, reverse=True)
+            ]
+
             gotowy_json = {
                 "id": str(user_data.get("pk") or user_data.get("id") or "") or None,
                 "username": user_data.get("username") or username,
@@ -438,6 +494,7 @@ def zbadaj_profil(username: str, nazwa_konta: str):
                 "website": user_data.get("external_url") or "",
                 "local_profile_picture": local_pic,
                 "profile_media_count": posty,
+                "posts": posts_list,
                 "followers_count": followersi,
                 "follows_count": following,
                 "total_media_count": zbadane_posty,
@@ -454,7 +511,11 @@ def zbadaj_profil(username: str, nazwa_konta: str):
                 "updated_at": aktualny_czas,
             }
 
-            zapisz_do_json(gotowy_json, nazwa_konta=nazwa_konta)
+            zapisz_do_json(
+                gotowy_json,
+                nazwa_konta=nazwa_konta,
+                sciezka_docelowa=sciezka_docelowa,
+            )
             context.storage_state(path=STATE_PATH)
         except Exception as e:
             os.makedirs(UPDATES_DIR, exist_ok=True)
@@ -478,11 +539,12 @@ def zbadaj_profil(username: str, nazwa_konta: str):
 
 
 if __name__ == "__main__":
+    plik_sesji = wyznacz_plik_sesji()
     konta = list(instagram_handles.items())
     random.shuffle(konta)
     for nazwa, handle in konta:
         if handle:
-            zbadaj_profil(handle, nazwa)
+            zbadaj_profil(handle, nazwa, sciezka_docelowa=plik_sesji)
             time.sleep(random.randint(10, 20))
         else:
             print(f"[{time.ctime()}]⚠️ Brak handle'a Instagram dla drużyny '{nazwa}' - pomijam.")

@@ -193,6 +193,7 @@ export function Leaderboard() {
         website: base.website ?? null,
         profile_picture_url: base.profile_picture_url ?? null,
         local_profile_picture: base.local_profile_picture,
+        posts: Array.isArray(base.posts) ? base.posts : [],
         followers_count: toSafeNumber(current.followers_count),
         follows_count: toSafeNumber(current.follows_count),
         total_media_count: toSafeNumber(current.total_media_count),

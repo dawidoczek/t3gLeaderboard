@@ -12,6 +12,7 @@ import {
   Users,
 } from "lucide-react"
 import { RankedInstagramAccount, SortField } from "@/lib/instagram-data"
+import { TeamPostsCalendar } from "./team-posts-calendar"
 
 interface CardProps {
   account: RankedInstagramAccount
@@ -353,6 +354,13 @@ export function PodiumCard({
               )
             })}
           </div>
+
+          <TeamPostsCalendar
+            posts={account.posts ?? []}
+            teamName={account.team_name}
+            fallbackIso={account.updated_at}
+            compact
+          />
         </div>
       </div>
     </article>
@@ -440,6 +448,12 @@ export function LeaderboardCard({ account, rank, sortBy }: CardProps) {
           )
         })}
       </div>
+
+      <TeamPostsCalendar
+        posts={account.posts ?? []}
+        teamName={account.team_name}
+        fallbackIso={account.updated_at}
+      />
     </article>
   )
 }
