@@ -485,6 +485,22 @@
                 "comments_to_likes_ratio": "13.333",
                 "followers_to_follows_ratio": "1.79",
                 "updated_at": "2026-12-27T06:06:59.000000Z"
+            },
+            {
+                "followers_count": 34,
+                "follows_count": 19,
+                "total_media_count": 2,
+                "analyzed_posts": 2,
+                "total_likes_analyzed": 15,
+                "total_comments_analyzed": 2,
+                "average_likes": "7.5",
+                "average_comments": "1.0",
+                "engagement_rate": "61.765",
+                "avg_post_engagement_rate": "25.000",
+                "weekly_posts": "0.36",
+                "comments_to_likes_ratio": "13.333",
+                "followers_to_follows_ratio": "1.79",
+                "updated_at": "2026-12-28T07:47:22.000000Z"
             }
         ],
         "posts": [
@@ -992,6 +1008,22 @@
                 "comments_to_likes_ratio": "1.562",
                 "followers_to_follows_ratio": "2.38",
                 "updated_at": "2026-12-27T06:07:40.000000Z"
+            },
+            {
+                "followers_count": 82,
+                "follows_count": 34,
+                "total_media_count": 4,
+                "analyzed_posts": 4,
+                "total_likes_analyzed": 129,
+                "total_comments_analyzed": 2,
+                "average_likes": "32.2",
+                "average_comments": "0.5",
+                "engagement_rate": "164.634",
+                "avg_post_engagement_rate": "39.939",
+                "weekly_posts": "0.73",
+                "comments_to_likes_ratio": "1.550",
+                "followers_to_follows_ratio": "2.41",
+                "updated_at": "2026-12-28T07:47:40.000000Z"
             }
         ],
         "posts": [
@@ -1015,7 +1047,7 @@
                 "code": "DgbKpZvjFx9",
                 "url": "https://www.instagram.com/p/DgbKpZvjFx9/",
                 "posted_at": "2026-12-01T23:31:50Z",
-                "likes": 20,
+                "likes": 21,
                 "comments": 0,
                 "is_collab": false
             },
@@ -1036,7 +1068,7 @@
         "biography": "Dawni Konduktorzy, dziś Platform Ten.\nPolska gra indie o zszywaniu pociesznych manekinów zwierzątek na @cyberiada.games\nWIP-y co tydzień!!",
         "website": "https://sites.google.com/view/konduktorzy/kimjestesmy",
         "local_profile_picture": "/avatars/platformten.games.jpg",
-        "profile_media_count": 26,
+        "profile_media_count": 27,
         "followers_count": 101,
         "follows_count": 25,
         "total_media_count": 0,
@@ -1499,15 +1531,39 @@
                 "comments_to_likes_ratio": "9.375",
                 "followers_to_follows_ratio": "2.51",
                 "updated_at": "2026-12-27T06:08:22.000000Z"
+            },
+            {
+                "followers_count": 115,
+                "follows_count": 46,
+                "total_media_count": 2,
+                "analyzed_posts": 2,
+                "total_likes_analyzed": 45,
+                "total_comments_analyzed": 10,
+                "average_likes": "22.5",
+                "average_comments": "5.0",
+                "engagement_rate": "65.217",
+                "avg_post_engagement_rate": "23.913",
+                "weekly_posts": "0.36",
+                "comments_to_likes_ratio": "22.222",
+                "followers_to_follows_ratio": "2.50",
+                "updated_at": "2026-12-28T07:45:49.000000Z"
             }
         ],
         "posts": [
+            {
+                "code": "DheCUFFDhg7",
+                "url": "https://www.instagram.com/p/DheCUFFDhg7/",
+                "posted_at": "2026-12-27T22:48:08Z",
+                "likes": 13,
+                "comments": 4,
+                "is_collab": false
+            },
             {
                 "code": "DhMAqA4gmSC",
                 "url": "https://www.instagram.com/p/DhMAqA4gmSC/",
                 "posted_at": "2026-12-20T22:47:19Z",
                 "likes": 32,
-                "comments": 3,
+                "comments": 6,
                 "is_collab": false
             }
         ]
@@ -1998,6 +2054,22 @@
                 "comments_to_likes_ratio": "6.364",
                 "followers_to_follows_ratio": "3.00",
                 "updated_at": "2026-12-27T06:10:44.000000Z"
+            },
+            {
+                "followers_count": 70,
+                "follows_count": 23,
+                "total_media_count": 3,
+                "analyzed_posts": 3,
+                "total_likes_analyzed": 112,
+                "total_comments_analyzed": 7,
+                "average_likes": "37.3",
+                "average_comments": "2.3",
+                "engagement_rate": "190.000",
+                "avg_post_engagement_rate": "56.667",
+                "weekly_posts": "0.55",
+                "comments_to_likes_ratio": "6.250",
+                "followers_to_follows_ratio": "3.04",
+                "updated_at": "2026-12-28T07:50:35.000000Z"
             }
         ],
         "posts": [
@@ -2005,7 +2077,7 @@
                 "code": "DhVS10Tteun",
                 "url": "https://www.instagram.com/p/DhVS10Tteun/",
                 "posted_at": "2026-12-24T13:28:11Z",
-                "likes": 21,
+                "likes": 22,
                 "comments": 1,
                 "is_collab": false
             },
@@ -2013,7 +2085,7 @@
                 "code": "DhIC9ASDVKI",
                 "url": "https://www.instagram.com/p/DhIC9ASDVKI/",
                 "posted_at": "2026-12-19T09:50:26Z",
-                "likes": 44,
+                "likes": 45,
                 "comments": 6,
                 "is_collab": false
             },
@@ -2513,6 +2585,22 @@
                 "comments_to_likes_ratio": "3.279",
                 "followers_to_follows_ratio": "7.60",
                 "updated_at": "2026-12-27T06:06:01.000000Z"
+            },
+            {
+                "followers_count": 76,
+                "follows_count": 10,
+                "total_media_count": 5,
+                "analyzed_posts": 5,
+                "total_likes_analyzed": 183,
+                "total_comments_analyzed": 6,
+                "average_likes": "36.6",
+                "average_comments": "1.2",
+                "engagement_rate": "264.474",
+                "avg_post_engagement_rate": "49.737",
+                "weekly_posts": "0.91",
+                "comments_to_likes_ratio": "3.279",
+                "followers_to_follows_ratio": "7.60",
+                "updated_at": "2026-12-28T07:46:48.000000Z"
             }
         ],
         "posts": [
@@ -2565,7 +2653,7 @@
         "biography": "🎮 Indie game studio\n🐾 Powered by cat energy",
         "website": "https://discord.gg/aZ24B7WVgw",
         "local_profile_picture": "/avatars/studiocatnipaddict.jpg",
-        "profile_media_count": 20,
+        "profile_media_count": 21,
         "followers_count": 100,
         "follows_count": 14,
         "total_media_count": 0,
@@ -3044,6 +3132,22 @@
                 "comments_to_likes_ratio": "0.000",
                 "followers_to_follows_ratio": "6.94",
                 "updated_at": "2026-12-27T06:09:22.000000Z"
+            },
+            {
+                "followers_count": 120,
+                "follows_count": 17,
+                "total_media_count": 1,
+                "analyzed_posts": 1,
+                "total_likes_analyzed": 43,
+                "total_comments_analyzed": 0,
+                "average_likes": "43.0",
+                "average_comments": "0.0",
+                "engagement_rate": "35.833",
+                "avg_post_engagement_rate": "35.833",
+                "weekly_posts": "0.18",
+                "comments_to_likes_ratio": "0.000",
+                "followers_to_follows_ratio": "7.06",
+                "updated_at": "2026-12-28T07:47:06.000000Z"
             }
         ],
         "posts": [
@@ -3051,7 +3155,7 @@
                 "code": "DhLxWPCoOGj",
                 "url": "https://www.instagram.com/p/DhLxWPCoOGj/",
                 "posted_at": "2026-12-20T20:33:33Z",
-                "likes": 42,
+                "likes": 43,
                 "comments": 0,
                 "is_collab": true
             }
@@ -3511,6 +3615,22 @@
                 "comments_to_likes_ratio": "8.721",
                 "followers_to_follows_ratio": "1.78",
                 "updated_at": "2026-12-27T06:06:35.000000Z"
+            },
+            {
+                "followers_count": 89,
+                "follows_count": 50,
+                "total_media_count": 4,
+                "analyzed_posts": 4,
+                "total_likes_analyzed": 173,
+                "total_comments_analyzed": 15,
+                "average_likes": "43.2",
+                "average_comments": "3.8",
+                "engagement_rate": "244.944",
+                "avg_post_engagement_rate": "52.809",
+                "weekly_posts": "0.73",
+                "comments_to_likes_ratio": "8.671",
+                "followers_to_follows_ratio": "1.78",
+                "updated_at": "2026-12-28T07:49:19.000000Z"
             }
         ],
         "posts": [
@@ -3518,7 +3638,7 @@
                 "code": "DhVPN1pCstp",
                 "url": "https://www.instagram.com/p/DhVPN1pCstp/",
                 "posted_at": "2026-12-24T12:47:43Z",
-                "likes": 27,
+                "likes": 28,
                 "comments": 0,
                 "is_collab": false
             },
@@ -3555,7 +3675,7 @@
         "biography": "dilly-dallying through the horrors of developing video games :D\nparticipants in the 26/27 edition of @cyberiada.games\n💪🌊",
         "website": "",
         "local_profile_picture": "/avatars/5trumyk.jpg",
-        "profile_media_count": 4,
+        "profile_media_count": 5,
         "followers_count": 43,
         "follows_count": 23,
         "total_media_count": 3,
@@ -4034,9 +4154,33 @@
                 "comments_to_likes_ratio": "3.571",
                 "followers_to_follows_ratio": "2.12",
                 "updated_at": "2026-12-27T06:07:24.000000Z"
+            },
+            {
+                "followers_count": 71,
+                "follows_count": 34,
+                "total_media_count": 5,
+                "analyzed_posts": 5,
+                "total_likes_analyzed": 134,
+                "total_comments_analyzed": 8,
+                "average_likes": "26.8",
+                "average_comments": "1.6",
+                "engagement_rate": "222.535",
+                "avg_post_engagement_rate": "40.000",
+                "weekly_posts": "0.91",
+                "comments_to_likes_ratio": "5.970",
+                "followers_to_follows_ratio": "2.09",
+                "updated_at": "2026-12-28T07:51:58.000000Z"
             }
         ],
         "posts": [
+            {
+                "code": "Dhd275WIV9M",
+                "url": "https://www.instagram.com/p/Dhd275WIV9M/",
+                "posted_at": "2026-12-27T21:08:43Z",
+                "likes": 22,
+                "comments": 4,
+                "is_collab": false
+            },
             {
                 "code": "DhNyZuQvp2b",
                 "url": "https://www.instagram.com/p/DhNyZuQvp2b/",
@@ -4078,7 +4222,7 @@
         "biography": "💫 Nya! Meldują się koci astronauci biorący udział w Cyberiadzie 2026/27\n🐾 Tworzymy grę o przesłodkich kotkach podbijających kosmos\n⌛ LastMinute",
         "website": "",
         "local_profile_picture": "/avatars/lastminutegamestudio.jpg",
-        "profile_media_count": 16,
+        "profile_media_count": 17,
         "followers_count": 27,
         "follows_count": 5,
         "total_media_count": 0,
@@ -4525,9 +4669,33 @@
                 "comments_to_likes_ratio": "0.000",
                 "followers_to_follows_ratio": "2.18",
                 "updated_at": "2026-12-27T06:05:40.000000Z"
+            },
+            {
+                "followers_count": 48,
+                "follows_count": 26,
+                "total_media_count": 3,
+                "analyzed_posts": 3,
+                "total_likes_analyzed": 23,
+                "total_comments_analyzed": 0,
+                "average_likes": "7.7",
+                "average_comments": "0.0",
+                "engagement_rate": "47.917",
+                "avg_post_engagement_rate": "15.972",
+                "weekly_posts": "0.55",
+                "comments_to_likes_ratio": "0.000",
+                "followers_to_follows_ratio": "1.85",
+                "updated_at": "2026-12-28T07:50:03.000000Z"
             }
         ],
         "posts": [
+            {
+                "code": "DhdHs61pfBn",
+                "url": "https://www.instagram.com/p/DhdHs61pfBn/",
+                "posted_at": "2026-12-27T14:16:01Z",
+                "likes": 2,
+                "comments": 0,
+                "is_collab": false
+            },
             {
                 "code": "DhLXlNlRCOD",
                 "url": "https://www.instagram.com/p/DhLXlNlRCOD/",
@@ -4936,6 +5104,22 @@
                 "comments_to_likes_ratio": "0.000",
                 "followers_to_follows_ratio": "0.00",
                 "updated_at": "2026-12-27T06:09:00.000000Z"
+            },
+            {
+                "followers_count": 22,
+                "follows_count": 0,
+                "total_media_count": 0,
+                "analyzed_posts": 0,
+                "total_likes_analyzed": 0,
+                "total_comments_analyzed": 0,
+                "average_likes": "0.0",
+                "average_comments": "0.0",
+                "engagement_rate": "0.000",
+                "avg_post_engagement_rate": "0.000",
+                "weekly_posts": "0.00",
+                "comments_to_likes_ratio": "0.000",
+                "followers_to_follows_ratio": "0.00",
+                "updated_at": "2026-12-28T07:49:43.000000Z"
             }
         ],
         "posts": []
@@ -5314,6 +5498,22 @@
                 "comments_to_likes_ratio": "12.821",
                 "followers_to_follows_ratio": "1.48",
                 "updated_at": "2026-12-27T06:10:19.000000Z"
+            },
+            {
+                "followers_count": 46,
+                "follows_count": 31,
+                "total_media_count": 3,
+                "analyzed_posts": 3,
+                "total_likes_analyzed": 78,
+                "total_comments_analyzed": 10,
+                "average_likes": "26.0",
+                "average_comments": "3.3",
+                "engagement_rate": "234.783",
+                "avg_post_engagement_rate": "63.768",
+                "weekly_posts": "0.55",
+                "comments_to_likes_ratio": "12.821",
+                "followers_to_follows_ratio": "1.48",
+                "updated_at": "2026-12-28T07:48:03.000000Z"
             }
         ],
         "posts": [
@@ -5503,6 +5703,22 @@
                 "comments_to_likes_ratio": "7.143",
                 "followers_to_follows_ratio": "1.46",
                 "updated_at": "2026-12-27T06:06:18.000000Z"
+            },
+            {
+                "followers_count": 36,
+                "follows_count": 25,
+                "total_media_count": 3,
+                "analyzed_posts": 3,
+                "total_likes_analyzed": 28,
+                "total_comments_analyzed": 2,
+                "average_likes": "9.3",
+                "average_comments": "0.7",
+                "engagement_rate": "94.444",
+                "avg_post_engagement_rate": "27.778",
+                "weekly_posts": "0.55",
+                "comments_to_likes_ratio": "7.143",
+                "followers_to_follows_ratio": "1.44",
+                "updated_at": "2026-12-28T07:46:09.000000Z"
             }
         ]
     },
@@ -5674,6 +5890,22 @@
                 "comments_to_likes_ratio": "3.670",
                 "followers_to_follows_ratio": "0.93",
                 "updated_at": "2026-12-27T06:08:03.000000Z"
+            },
+            {
+                "followers_count": 52,
+                "follows_count": 55,
+                "total_media_count": 4,
+                "analyzed_posts": 4,
+                "total_likes_analyzed": 109,
+                "total_comments_analyzed": 4,
+                "average_likes": "27.2",
+                "average_comments": "1.0",
+                "engagement_rate": "232.692",
+                "avg_post_engagement_rate": "54.327",
+                "weekly_posts": "0.73",
+                "comments_to_likes_ratio": "3.670",
+                "followers_to_follows_ratio": "0.95",
+                "updated_at": "2026-12-28T07:50:59.000000Z"
             }
         ]
     },
@@ -5684,8 +5916,16 @@
         "biography": "Studio Gier Słów \n🍊 ORANGETON • Reverse horror\n👇\n#cyberiada #cyberiadagames",
         "website": "",
         "local_profile_picture": "/avatars/studiogierslow.jpg",
-        "profile_media_count": 1,
+        "profile_media_count": 2,
         "posts": [
+            {
+                "code": "DhdgbYjxgcj",
+                "url": "https://www.instagram.com/p/DhdgbYjxgcj/",
+                "posted_at": "2026-12-27T17:52:04Z",
+                "likes": 9,
+                "comments": 0,
+                "is_collab": false
+            },
             {
                 "code": "DhLjvzfEWRG",
                 "url": "https://www.instagram.com/p/DhLjvzfEWRG/",
@@ -5821,6 +6061,22 @@
                 "comments_to_likes_ratio": "15.000",
                 "followers_to_follows_ratio": "0.00",
                 "updated_at": "2026-12-27T06:04:53.000000Z"
+            },
+            {
+                "followers_count": 23,
+                "follows_count": 0,
+                "total_media_count": 2,
+                "analyzed_posts": 2,
+                "total_likes_analyzed": 29,
+                "total_comments_analyzed": 3,
+                "average_likes": "14.5",
+                "average_comments": "1.5",
+                "engagement_rate": "165.217",
+                "avg_post_engagement_rate": "69.565",
+                "weekly_posts": "0.36",
+                "comments_to_likes_ratio": "10.345",
+                "followers_to_follows_ratio": "0.00",
+                "updated_at": "2026-12-28T07:49:03.000000Z"
             }
         ]
     },
@@ -5831,8 +6087,16 @@
         "biography": "Indie Game Dev Studio from Łódź ⛵️ Poland 🇵🇱\nWe create games with passion! ❤️‍🔥\nCurrently competing in @cyberiada.games \n#games #fromdevs #forplayers",
         "website": "https://discord.gg/BVk96xqx6m",
         "local_profile_picture": "/avatars/lasagnebytes.jpg",
-        "profile_media_count": 4,
+        "profile_media_count": 5,
         "posts": [
+            {
+                "code": "DhluNSmEYIh",
+                "url": "https://www.instagram.com/p/DhluNSmEYIh/",
+                "posted_at": "2026-12-27T22:11:58Z",
+                "likes": 6,
+                "comments": 1,
+                "is_collab": false
+            },
             {
                 "code": "DhLLMCsHyxo",
                 "url": "https://www.instagram.com/p/DhLLMCsHyxo/",
@@ -5976,6 +6240,22 @@
                 "comments_to_likes_ratio": "0.000",
                 "followers_to_follows_ratio": "1.23",
                 "updated_at": "2026-12-27T06:09:44.000000Z"
+            },
+            {
+                "followers_count": 28,
+                "follows_count": 22,
+                "total_media_count": 3,
+                "analyzed_posts": 3,
+                "total_likes_analyzed": 29,
+                "total_comments_analyzed": 1,
+                "average_likes": "9.7",
+                "average_comments": "0.3",
+                "engagement_rate": "114.286",
+                "avg_post_engagement_rate": "35.714",
+                "weekly_posts": "0.55",
+                "comments_to_likes_ratio": "3.448",
+                "followers_to_follows_ratio": "1.27",
+                "updated_at": "2026-12-28T07:50:20.000000Z"
             }
         ]
     },
@@ -6147,6 +6427,22 @@
                 "comments_to_likes_ratio": "25.373",
                 "followers_to_follows_ratio": "0.92",
                 "updated_at": "2026-12-27T06:08:44.000000Z"
+            },
+            {
+                "followers_count": 36,
+                "follows_count": 39,
+                "total_media_count": 4,
+                "analyzed_posts": 4,
+                "total_likes_analyzed": 67,
+                "total_comments_analyzed": 17,
+                "average_likes": "16.8",
+                "average_comments": "4.2",
+                "engagement_rate": "327.778",
+                "avg_post_engagement_rate": "58.333",
+                "weekly_posts": "0.73",
+                "comments_to_likes_ratio": "25.373",
+                "followers_to_follows_ratio": "0.92",
+                "updated_at": "2026-12-28T07:45:24.000000Z"
             }
         ]
     },
@@ -6157,13 +6453,21 @@
         "biography": "Krabistyczna drużyna///Cyberiada 26/27\n#Cyberiada #Cyberiada.Games",
         "website": "",
         "local_profile_picture": "/avatars/crabs_the_studio.jpg",
-        "profile_media_count": 1,
+        "profile_media_count": 2,
         "posts": [
+            {
+                "code": "DhdHhZgJbLM",
+                "url": "https://www.instagram.com/p/DhdHhZgJbLM/",
+                "posted_at": "2026-12-27T14:14:24Z",
+                "likes": 34,
+                "comments": 0,
+                "is_collab": false
+            },
             {
                 "code": "Dg-3scbDcqa",
                 "url": "https://www.instagram.com/p/Dg-3scbDcqa/",
                 "posted_at": "2026-12-15T20:18:53Z",
-                "likes": 62,
+                "likes": 64,
                 "comments": 5,
                 "is_collab": false
             }
@@ -6294,6 +6598,22 @@
                 "comments_to_likes_ratio": "8.065",
                 "followers_to_follows_ratio": "2.56",
                 "updated_at": "2026-12-27T06:04:36.000000Z"
+            },
+            {
+                "followers_count": 73,
+                "follows_count": 26,
+                "total_media_count": 2,
+                "analyzed_posts": 2,
+                "total_likes_analyzed": 98,
+                "total_comments_analyzed": 5,
+                "average_likes": "49.0",
+                "average_comments": "2.5",
+                "engagement_rate": "154.795",
+                "avg_post_engagement_rate": "70.548",
+                "weekly_posts": "0.36",
+                "comments_to_likes_ratio": "5.102",
+                "followers_to_follows_ratio": "2.81",
+                "updated_at": "2026-12-28T07:51:40.000000Z"
             }
         ]
     },
@@ -6304,13 +6624,21 @@
         "biography": "Możesz nam towarzyszyć przy pracy zostawiając follow ;)\nStay tuned, i pamiętajcie:\nJeśli szukacie dobrych gier, zawsze warto wrócić do Korzeni :)",
         "website": "",
         "local_profile_picture": "/avatars/rootsindiedev.jpg",
-        "profile_media_count": 1,
+        "profile_media_count": 2,
         "posts": [
+            {
+                "code": "Dhd9cc6D10G",
+                "url": "https://www.instagram.com/p/Dhd9cc6D10G/",
+                "posted_at": "2026-12-27T22:05:49Z",
+                "likes": 5,
+                "comments": 0,
+                "is_collab": false
+            },
             {
                 "code": "DhL9Fo5le3d",
                 "url": "https://www.instagram.com/p/DhL9Fo5le3d/",
                 "posted_at": "2026-12-20T22:16:22Z",
-                "likes": 24,
+                "likes": 25,
                 "comments": 2,
                 "is_collab": false
             }
@@ -6441,6 +6769,22 @@
                 "comments_to_likes_ratio": "8.333",
                 "followers_to_follows_ratio": "3.09",
                 "updated_at": "2026-12-27T06:10:03.000000Z"
+            },
+            {
+                "followers_count": 36,
+                "follows_count": 14,
+                "total_media_count": 2,
+                "analyzed_posts": 2,
+                "total_likes_analyzed": 30,
+                "total_comments_analyzed": 2,
+                "average_likes": "15.0",
+                "average_comments": "1.0",
+                "engagement_rate": "100.000",
+                "avg_post_engagement_rate": "44.444",
+                "weekly_posts": "0.36",
+                "comments_to_likes_ratio": "6.667",
+                "followers_to_follows_ratio": "2.57",
+                "updated_at": "2026-12-28T07:51:17.000000Z"
             }
         ]
     },
@@ -6604,6 +6948,22 @@
                 "comments_to_likes_ratio": "4.082",
                 "followers_to_follows_ratio": "2.61",
                 "updated_at": "2026-12-27T06:11:21.000000Z"
+            },
+            {
+                "followers_count": 47,
+                "follows_count": 18,
+                "total_media_count": 3,
+                "analyzed_posts": 3,
+                "total_likes_analyzed": 49,
+                "total_comments_analyzed": 2,
+                "average_likes": "16.3",
+                "average_comments": "0.7",
+                "engagement_rate": "117.021",
+                "avg_post_engagement_rate": "36.170",
+                "weekly_posts": "0.55",
+                "comments_to_likes_ratio": "4.082",
+                "followers_to_follows_ratio": "2.61",
+                "updated_at": "2026-12-28T07:46:32.000000Z"
             }
         ]
     },
@@ -6614,13 +6974,21 @@
         "biography": "🎰🎮👾📓\nna tym profilu możecie śledzić nasze postępy w CYBERIADZIE 2026/27",
         "website": "",
         "local_profile_picture": "/avatars/sklad.awaryjny.jpg",
-        "profile_media_count": 1,
+        "profile_media_count": 2,
         "posts": [
+            {
+                "code": "Dhdq0ddlCcl",
+                "url": "https://www.instagram.com/p/Dhdq0ddlCcl/",
+                "posted_at": "2026-12-27T19:22:50Z",
+                "likes": 19,
+                "comments": 0,
+                "is_collab": false
+            },
             {
                 "code": "DhLNHhWCNE0",
                 "url": "https://www.instagram.com/p/DhLNHhWCNE0/",
                 "posted_at": "2026-12-20T15:16:58Z",
-                "likes": 45,
+                "likes": 53,
                 "comments": 3,
                 "is_collab": false
             }
@@ -6751,6 +7119,22 @@
                 "comments_to_likes_ratio": "6.667",
                 "followers_to_follows_ratio": "1.41",
                 "updated_at": "2026-12-27T06:11:02.000000Z"
+            },
+            {
+                "followers_count": 52,
+                "follows_count": 35,
+                "total_media_count": 2,
+                "analyzed_posts": 2,
+                "total_likes_analyzed": 72,
+                "total_comments_analyzed": 3,
+                "average_likes": "36.0",
+                "average_comments": "1.5",
+                "engagement_rate": "155.769",
+                "avg_post_engagement_rate": "72.115",
+                "weekly_posts": "0.36",
+                "comments_to_likes_ratio": "4.167",
+                "followers_to_follows_ratio": "1.49",
+                "updated_at": "2026-12-28T07:48:45.000000Z"
             }
         ]
     },
@@ -6761,13 +7145,21 @@
         "biography": "participating in the 2026/2027 edition of @cyberiada.games\n👀⬜🪽\n🔻⬜",
         "website": "",
         "local_profile_picture": "/avatars/birds_squared.jpg",
-        "profile_media_count": 2,
+        "profile_media_count": 3,
         "posts": [
+            {
+                "code": "DhdP9u-RHPB",
+                "url": "https://www.instagram.com/p/DhdP9u-RHPB/",
+                "posted_at": "2026-12-27T15:28:14Z",
+                "likes": 12,
+                "comments": 0,
+                "is_collab": false
+            },
             {
                 "code": "DhK41IdETWP",
                 "url": "https://www.instagram.com/p/DhK41IdETWP/",
                 "posted_at": "2026-12-20T12:19:42Z",
-                "likes": 40,
+                "likes": 39,
                 "comments": 5,
                 "is_collab": false
             },
@@ -6906,6 +7298,22 @@
                 "comments_to_likes_ratio": "10.127",
                 "followers_to_follows_ratio": "2.22",
                 "updated_at": "2026-12-27T06:05:17.000000Z"
+            },
+            {
+                "followers_count": 51,
+                "follows_count": 23,
+                "total_media_count": 3,
+                "analyzed_posts": 3,
+                "total_likes_analyzed": 90,
+                "total_comments_analyzed": 8,
+                "average_likes": "30.0",
+                "average_comments": "2.7",
+                "engagement_rate": "223.529",
+                "avg_post_engagement_rate": "64.052",
+                "weekly_posts": "0.55",
+                "comments_to_likes_ratio": "8.889",
+                "followers_to_follows_ratio": "2.22",
+                "updated_at": "2026-12-28T07:48:23.000000Z"
             }
         ]
     }
