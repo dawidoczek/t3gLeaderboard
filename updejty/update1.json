@@ -10,10 +10,10 @@
         "average_comments": "1.0",
         "engagement_rate": "61.765",
         "avg_post_engagement_rate": "25.000",
-        "weekly_posts": "0.35",
+        "weekly_posts": "0.34",
         "comments_to_likes_ratio": "13.333",
         "followers_to_follows_ratio": "1.79",
-        "updated_at": "2026-12-30T06:22:54.000000Z"
+        "updated_at": "2026-12-31T07:59:19.000000Z"
     },
     "POLIMED": {
         "followers_count": 83,
@@ -26,10 +26,10 @@
         "average_comments": "0.5",
         "engagement_rate": "165.060",
         "avg_post_engagement_rate": "40.060",
-        "weekly_posts": "0.69",
+        "weekly_posts": "0.68",
         "comments_to_likes_ratio": "1.527",
         "followers_to_follows_ratio": "2.44",
-        "updated_at": "2026-12-30T06:26:03.000000Z"
+        "updated_at": "2026-12-31T07:56:32.000000Z"
     },
     "Platform Ten": {
         "followers_count": 116,
@@ -42,26 +42,26 @@
         "average_comments": "5.0",
         "engagement_rate": "75.000",
         "avg_post_engagement_rate": "28.879",
-        "weekly_posts": "0.35",
+        "weekly_posts": "0.34",
         "comments_to_likes_ratio": "17.544",
         "followers_to_follows_ratio": "2.52",
-        "updated_at": "2026-12-30T06:21:52.000000Z"
+        "updated_at": "2026-12-31T07:55:44.000000Z"
     },
     "Projekt Agrest": {
-        "followers_count": 72,
+        "followers_count": 73,
         "follows_count": 25,
-        "total_media_count": 3,
-        "analyzed_posts": 3,
-        "total_likes_analyzed": 116,
+        "total_media_count": 4,
+        "analyzed_posts": 4,
+        "total_likes_analyzed": 147,
         "total_comments_analyzed": 7,
-        "average_likes": "38.7",
-        "average_comments": "2.3",
-        "engagement_rate": "190.278",
-        "avg_post_engagement_rate": "56.944",
-        "weekly_posts": "0.52",
-        "comments_to_likes_ratio": "6.034",
-        "followers_to_follows_ratio": "2.88",
-        "updated_at": "2026-12-30T06:24:39.000000Z"
+        "average_likes": "36.8",
+        "average_comments": "1.8",
+        "engagement_rate": "230.137",
+        "avg_post_engagement_rate": "52.740",
+        "weekly_posts": "0.68",
+        "comments_to_likes_ratio": "4.762",
+        "followers_to_follows_ratio": "2.92",
+        "updated_at": "2026-12-31T07:55:27.000000Z"
     },
     "Believe": {
         "followers_count": 76,
@@ -74,10 +74,10 @@
         "average_comments": "1.2",
         "engagement_rate": "268.421",
         "avg_post_engagement_rate": "50.526",
-        "weekly_posts": "0.87",
+        "weekly_posts": "0.85",
         "comments_to_likes_ratio": "3.226",
         "followers_to_follows_ratio": "7.60",
-        "updated_at": "2026-12-30T06:19:44.000000Z"
+        "updated_at": "2026-12-31T07:58:34.000000Z"
     },
     "Catnip Addict": {
         "followers_count": 120,
@@ -93,7 +93,7 @@
         "weekly_posts": "0.17",
         "comments_to_likes_ratio": "0.000",
         "followers_to_follows_ratio": "7.06",
-        "updated_at": "2026-12-30T06:22:15.000000Z"
+        "updated_at": "2026-12-31T08:01:00.000000Z"
     },
     "Evil Babies": {
         "followers_count": 89,
@@ -106,26 +106,26 @@
         "average_comments": "3.8",
         "engagement_rate": "247.191",
         "avg_post_engagement_rate": "53.371",
-        "weekly_posts": "0.69",
+        "weekly_posts": "0.68",
         "comments_to_likes_ratio": "8.571",
         "followers_to_follows_ratio": "1.78",
-        "updated_at": "2026-12-30T06:20:07.000000Z"
+        "updated_at": "2026-12-31T07:54:22.000000Z"
     },
     "5TRUMYK": {
         "followers_count": 73,
         "follows_count": 34,
         "total_media_count": 5,
         "analyzed_posts": 5,
-        "total_likes_analyzed": 152,
+        "total_likes_analyzed": 154,
         "total_comments_analyzed": 9,
-        "average_likes": "30.4",
+        "average_likes": "30.8",
         "average_comments": "1.8",
-        "engagement_rate": "245.205",
-        "avg_post_engagement_rate": "44.110",
-        "weekly_posts": "0.87",
-        "comments_to_likes_ratio": "5.921",
+        "engagement_rate": "247.945",
+        "avg_post_engagement_rate": "44.658",
+        "weekly_posts": "0.85",
+        "comments_to_likes_ratio": "5.844",
         "followers_to_follows_ratio": "2.15",
-        "updated_at": "2026-12-30T06:23:36.000000Z"
+        "updated_at": "2026-12-31T07:56:07.000000Z"
     },
     "Last Minute": {
         "followers_count": 48,
@@ -138,10 +138,10 @@
         "average_comments": "0.0",
         "engagement_rate": "54.167",
         "avg_post_engagement_rate": "18.056",
-        "weekly_posts": "0.52",
+        "weekly_posts": "0.51",
         "comments_to_likes_ratio": "0.000",
         "followers_to_follows_ratio": "1.85",
-        "updated_at": "2026-12-30T06:21:09.000000Z"
+        "updated_at": "2026-12-31T07:57:52.000000Z"
     },
     "Pawns of Destruction": {
         "followers_count": 22,
@@ -157,7 +157,7 @@
         "weekly_posts": "0.00",
         "comments_to_likes_ratio": "0.000",
         "followers_to_follows_ratio": "0.00",
-        "updated_at": "2026-12-30T06:23:56.000000Z"
+        "updated_at": "2026-12-31T07:57:14.000000Z"
     },
     "BonżUR": {
         "followers_count": 46,
@@ -170,10 +170,10 @@
         "average_comments": "3.3",
         "engagement_rate": "234.783",
         "avg_post_engagement_rate": "63.768",
-        "weekly_posts": "0.52",
+        "weekly_posts": "0.51",
         "comments_to_likes_ratio": "12.821",
         "followers_to_follows_ratio": "1.44",
-        "updated_at": "2026-12-30T06:25:18.000000Z"
+        "updated_at": "2026-12-31T08:00:45.000000Z"
     },
     "HeartBeat": {
         "followers_count": 36,
@@ -186,26 +186,26 @@
         "average_comments": "0.7",
         "engagement_rate": "97.222",
         "avg_post_engagement_rate": "28.704",
-        "weekly_posts": "0.52",
+        "weekly_posts": "0.51",
         "comments_to_likes_ratio": "6.897",
         "followers_to_follows_ratio": "1.44",
-        "updated_at": "2026-12-30T06:22:30.000000Z"
+        "updated_at": "2026-12-31T07:58:55.000000Z"
     },
     "Sweat Cave Studios": {
-        "followers_count": 51,
-        "follows_count": 55,
+        "followers_count": 52,
+        "follows_count": 56,
         "total_media_count": 4,
         "analyzed_posts": 4,
         "total_likes_analyzed": 110,
         "total_comments_analyzed": 4,
         "average_likes": "27.5",
         "average_comments": "1.0",
-        "engagement_rate": "239.216",
-        "avg_post_engagement_rate": "55.882",
-        "weekly_posts": "0.69",
+        "engagement_rate": "234.615",
+        "avg_post_engagement_rate": "54.808",
+        "weekly_posts": "0.68",
         "comments_to_likes_ratio": "3.636",
         "followers_to_follows_ratio": "0.93",
-        "updated_at": "2026-12-30T06:24:56.000000Z"
+        "updated_at": "2026-12-31T08:00:02.000000Z"
     },
     "Studio Gier Słów": {
         "followers_count": 23,
@@ -218,10 +218,10 @@
         "average_comments": "1.5",
         "engagement_rate": "169.565",
         "avg_post_engagement_rate": "71.739",
-        "weekly_posts": "0.35",
+        "weekly_posts": "0.34",
         "comments_to_likes_ratio": "10.000",
         "followers_to_follows_ratio": "0.00",
-        "updated_at": "2026-12-30T06:20:50.000000Z"
+        "updated_at": "2026-12-31T07:59:40.000000Z"
     },
     "Lasagne Bytes": {
         "followers_count": 28,
@@ -234,58 +234,58 @@
         "average_comments": "0.3",
         "engagement_rate": "121.429",
         "avg_post_engagement_rate": "38.095",
-        "weekly_posts": "0.52",
+        "weekly_posts": "0.51",
         "comments_to_likes_ratio": "3.226",
         "followers_to_follows_ratio": "1.27",
-        "updated_at": "2026-12-30T06:26:28.000000Z"
+        "updated_at": "2026-12-31T07:55:06.000000Z"
     },
     "IHaNi": {
-        "followers_count": 35,
+        "followers_count": 36,
         "follows_count": 43,
         "total_media_count": 5,
         "analyzed_posts": 5,
-        "total_likes_analyzed": 74,
+        "total_likes_analyzed": 76,
         "total_comments_analyzed": 17,
-        "average_likes": "14.8",
+        "average_likes": "15.2",
         "average_comments": "3.4",
-        "engagement_rate": "357.143",
-        "avg_post_engagement_rate": "52.000",
-        "weekly_posts": "0.87",
-        "comments_to_likes_ratio": "22.973",
-        "followers_to_follows_ratio": "0.81",
-        "updated_at": "2026-12-30T06:25:40.000000Z"
+        "engagement_rate": "352.778",
+        "avg_post_engagement_rate": "51.667",
+        "weekly_posts": "0.85",
+        "comments_to_likes_ratio": "22.368",
+        "followers_to_follows_ratio": "0.84",
+        "updated_at": "2026-12-31T07:54:44.000000Z"
     },
     "Crab": {
         "followers_count": 76,
         "follows_count": 28,
         "total_media_count": 2,
         "analyzed_posts": 2,
-        "total_likes_analyzed": 106,
+        "total_likes_analyzed": 108,
         "total_comments_analyzed": 5,
-        "average_likes": "53.0",
+        "average_likes": "54.0",
         "average_comments": "2.5",
-        "engagement_rate": "159.211",
-        "avg_post_engagement_rate": "73.026",
-        "weekly_posts": "0.35",
-        "comments_to_likes_ratio": "4.717",
+        "engagement_rate": "161.842",
+        "avg_post_engagement_rate": "74.342",
+        "weekly_posts": "0.34",
+        "comments_to_likes_ratio": "4.630",
         "followers_to_follows_ratio": "2.71",
-        "updated_at": "2026-12-30T06:20:31.000000Z"
+        "updated_at": "2026-12-31T07:56:49.000000Z"
     },
     "Team Roots": {
         "followers_count": 37,
         "follows_count": 14,
         "total_media_count": 2,
         "analyzed_posts": 2,
-        "total_likes_analyzed": 37,
+        "total_likes_analyzed": 39,
         "total_comments_analyzed": 2,
-        "average_likes": "18.5",
+        "average_likes": "19.5",
         "average_comments": "1.0",
-        "engagement_rate": "116.216",
-        "avg_post_engagement_rate": "52.703",
-        "weekly_posts": "0.35",
-        "comments_to_likes_ratio": "5.405",
+        "engagement_rate": "121.622",
+        "avg_post_engagement_rate": "55.405",
+        "weekly_posts": "0.34",
+        "comments_to_likes_ratio": "5.128",
         "followers_to_follows_ratio": "2.64",
-        "updated_at": "2026-12-30T06:26:52.000000Z"
+        "updated_at": "2026-12-31T08:01:18.000000Z"
     },
     "CTRL Games": {
         "followers_count": 47,
@@ -298,41 +298,41 @@
         "average_comments": "0.7",
         "engagement_rate": "119.149",
         "avg_post_engagement_rate": "36.879",
-        "weekly_posts": "0.52",
+        "weekly_posts": "0.51",
         "comments_to_likes_ratio": "4.000",
         "followers_to_follows_ratio": "2.61",
-        "updated_at": "2026-12-30T06:24:19.000000Z"
+        "updated_at": "2026-12-31T07:57:34.000000Z"
     },
     "Skład Awaryjny": {
         "followers_count": 52,
         "follows_count": 35,
         "total_media_count": 2,
         "analyzed_posts": 2,
-        "total_likes_analyzed": 81,
+        "total_likes_analyzed": 82,
         "total_comments_analyzed": 3,
-        "average_likes": "40.5",
+        "average_likes": "41.0",
         "average_comments": "1.5",
-        "engagement_rate": "173.077",
-        "avg_post_engagement_rate": "80.769",
-        "weekly_posts": "0.35",
-        "comments_to_likes_ratio": "3.704",
+        "engagement_rate": "175.000",
+        "avg_post_engagement_rate": "81.731",
+        "weekly_posts": "0.34",
+        "comments_to_likes_ratio": "3.659",
         "followers_to_follows_ratio": "1.49",
-        "updated_at": "2026-12-30T06:23:13.000000Z"
+        "updated_at": "2026-12-31T08:00:27.000000Z"
     },
     "Birds Squared": {
         "followers_count": 53,
         "follows_count": 23,
         "total_media_count": 3,
         "analyzed_posts": 3,
-        "total_likes_analyzed": 103,
+        "total_likes_analyzed": 105,
         "total_comments_analyzed": 8,
-        "average_likes": "34.3",
+        "average_likes": "35.0",
         "average_comments": "2.7",
-        "engagement_rate": "239.623",
-        "avg_post_engagement_rate": "69.811",
-        "weekly_posts": "0.52",
-        "comments_to_likes_ratio": "7.767",
+        "engagement_rate": "243.396",
+        "avg_post_engagement_rate": "71.069",
+        "weekly_posts": "0.51",
+        "comments_to_likes_ratio": "7.619",
         "followers_to_follows_ratio": "2.30",
-        "updated_at": "2026-12-30T06:21:28.000000Z"
+        "updated_at": "2026-12-31T07:58:10.000000Z"
     }
 }
